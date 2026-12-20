@@ -138,6 +138,7 @@
       return null;
     }
     function switchPlace(p) {
+      if(p.level==='kommune') window.StatsatlasAnalyse?.hendelse('kommune_sokt');
       chosen = p;
       visibleCount = 20;
       query = "";

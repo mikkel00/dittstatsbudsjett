@@ -58,8 +58,17 @@
     totals.balance=totals.inn-totals.ut;
   }
   function refresh(){calculate();for(const update of watchers)update()}
+  // Give each main view an address that works without a fragment, including on GitHub Pages.
+  const entries={
+    '/lag-ditt-eget-statsbudsjett.html':'budsjett', '/kommune.html':'kommune',
+    '/kilder.html':'kilder', '/folketrygden.html':'regnskap?side=ut&n=Folketrygden',
+    '/oljeinntekter.html':'regnskap?side=inn&n=Olje+og+gass'
+  };
+  const entry=entries[location.pathname]||'regnskap', entryTitle=document.title;
+  const destinations={regnskap:'/',budsjett:'/lag-ditt-eget-statsbudsjett.html',kommune:'/kommune.html',kilder:'/kilder.html'};
+  const menuUrl=(page,previous)=>destinations[page]+(previous||'');
   function read(){
-    const [key,q]=location.hash.slice(1).split('?'),p=new URLSearchParams(q);
+    const [key,q]=(/^#(?:regnskap|budsjett|kilder|kommune)(?:\?|$)/.test(location.hash)?location.hash.slice(1):entry).split('?'),p=new URLSearchParams(q);
     const page=['kommune','kilder','budsjett'].includes(key)?key:'regnskap';
     const side=['ut','inn'].includes(p.get('side'))?p.get('side'):page==='budsjett'?'ut':'inn';
     const scope=['all','fund'].includes(p.get('omfang'))?p.get('omfang'):'ordinary';
@@ -205,7 +214,7 @@
   function saveFile(rows,name){
     const text=rows.map(line=>line.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');
     const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));
-    const a=link('',url);a.download=name+'_2025_'+active.scope+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const a=link('',url);a.download=name+'_2025_'+active.scope+'.csv';document.body.append(a);a.click();a.remove();window.StatsatlasAnalyse?.hendelse(edit?'budsjett_lastet_ned':'regnskap_lastet_ned');setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function changes(){
     const box=dialog('Mine endringer','Listen viser det siste grepet øverst. Kronebeløpet viser effekten da du gjorde endringen. Når du fjerner et valg, regnes de øvrige valgene gjennom på nytt.');
@@ -252,7 +261,8 @@
     const revert=button('↺',()=>{L.commit(active,n,0);refresh()},'revert','Tilbakestill '+n.name+' til regnskapet');
     const area=row('slider'+(main?' whole':''),input,result,delta,revert);
     input.oninput=()=>{L.preview(n,Number(input.value));refresh()};
-    input.onchange=()=>{L.commit(active,n,Number(input.value));refresh()};
+    input.onchange=()=>{L.commit(active,n,Number(input.value));refresh();
+      window.StatsatlasAnalyse?.hendelse('budsjett_endret')};
     input.onpointercancel=()=>{L.cancelPreview();refresh()};
     input.onpointerup=()=>setTimeout(()=>{if(L.cancelPreview(n))refresh()},0);
     observe(()=>{
@@ -485,6 +495,7 @@
     const view=button('',()=>{asTable=!asTable;render()},'chip toggle',asTable?'Vis sirkler':'Vis som tabell');
     view.append(icon(asTable?'donut':'table'));
     const switcher=link(edit?'Se regnskap →':'Juster i mitt budsjett →',route({page:edit?'regnskap':'budsjett'}),'chip switch-app');
+    switcher.href=menuUrl(edit?'regnskap':'budsjett',switcher.hash);
     switcher.onclick=()=>{scrollOnNavigate=true};
     id('view-tools').replaceChildren(view,switcher);
     // Preserve bookmarked filtered views and their totals without promoting them on the front page.
@@ -535,7 +546,10 @@
     const alt=id('alt-page'),acc=id('accounts-page');acc.hidden=away;alt.hidden=!away;
     document.body.classList.toggle('planning',edit);
     document.querySelectorAll('.main-nav a').forEach(a=>{const on=a.dataset.page===st.page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    const budgetNav=$('[data-page=budsjett]');budgetNav.href=lastBudget||'#budsjett';
+    const initialSection=entry.split('?')[0]===st.page;
+    const note=id('reading-guide');
+    if(note)note.hidden=!initialSection;
+    const budgetNav=$('[data-page=budsjett]');budgetNav.href=menuUrl('budsjett',lastBudget);
     const firstNav=document.querySelector('[data-page=regnskap]');
     if(away){
       if(st.page==='kommune'){
@@ -562,19 +576,25 @@
           if(hash!==location.hash)history.replaceState(null,'',hash);
         }});
       }else window.renderMethod(alt);
-      document.title=(st.page==='kommune'?'Kommuneoppslag':'Kilder og metode')+' · Statsatlas 2025';if(prior?.page!==st.page)window.scrollTo(0,0);firstNav.href=lastReg||'#regnskap';return;
+      document.title=initialSection?entryTitle:(st.page==='kommune'?'Kommuneoppslag':'Kilder og metode')+' · Statsatlas 2025';if(prior?.page!==st.page)window.scrollTo(0,0);firstNav.href=menuUrl('regnskap',lastReg);return;
     }
     alt.replaceChildren();chain=L.visiblePath(st);current=chain.at(-1);st.path=current.path;
     related=st.side==='ut'&&st.path.length>=2?sources.filter(s=>current.rows.some(r=>matches(s,r))):[];
     reading=st.vis==='avtaler'&&related.length>0;
     if(edit)lastBudget=route();else lastReg=route();
-    budgetNav.href=lastBudget||'#budsjett';firstNav.href=lastReg||'#regnskap';
+    budgetNav.href=menuUrl('budsjett',lastBudget);firstNav.href=menuUrl('regnskap',lastReg);
     id('heading').innerHTML=edit?'Mitt statsbudsjett':'Statsregnskapet <span>2025</span>';
-    document.title=id('heading').textContent+' · Statsatlas';
+    const topicTitle=!edit&&!st.topic&&st.scope==='ordinary'&&st.path.length===1&&
+      ((location.pathname==='/folketrygden.html'&&st.path[0]==='Folketrygden')||
+      (location.pathname==='/oljeinntekter.html'&&st.path[0]==='Olje og gass'));
+    if(topicTitle)id('heading').textContent=st.path[0]+' i 2025';
+    document.title=initialSection&&(!location.pathname.match(/(folketrygden|oljeinntekter)\.html$/)||topicTitle)
+      ?entryTitle:id('heading').textContent+' · Statsatlas';
     $('.hero-badge').innerHTML='<span></span> '+(edit?'Simulator · Regnskap 2025':'Endelig regnskap');
     $('.hero p').textContent=edit?'Start med det staten faktisk brukte og fikk inn i 2025. Se hvordan valgene dine påvirker balansen.':'Hvor kommer statens penger fra, og hva går de til?';
+    if(topicTitle) $('.hero p').textContent=st.side==='ut'?'Se hvordan 703,4 milliarder kroner ble fordelt på ytelser.':'Se hvor statens 692,7 milliarder kroner i olje- og gassinntekter kom fra.';
     id('launch').innerHTML=edit?'Tilbake til regnskapet <span>→</span>':'Lag ditt eget statsbudsjett <span>→</span>';
-    id('launch').href=edit?route({page:'regnskap'}):'#budsjett';
+    id('launch').href=edit?menuUrl('regnskap',route({page:'regnskap'})):destinations.budsjett;
     id('explore-title').textContent=edit?'Fordel pengene':'Utforsk regnskapet';
     id('scope').value=st.scope;
     document.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===st.side));
