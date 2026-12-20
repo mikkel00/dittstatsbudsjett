@@ -1,5 +1,6 @@
 /*
- * Statsatlas, én GA4-nettstrøm, uten andre tagger. Slå av utvidet måling,
+ * Statsatlas, én GA4-nettstrøm. Slå også av automatisk page_view i
+ * Google Tag Manager (send_page_view = false). Her teller vi hver side selv. Slå av utvidet måling,
  * Google-signaler og annonsekoblinger i GA4 før ready settes til 'yes'.
  * <button type="button" data-samtykke hidden>Personvernvalg</button> er valgfri.
  * Kall StatsatlasAnalyse.hendelse med ett av navnene under, aldri beløp/søk.
@@ -57,7 +58,7 @@
   function tag() { window.dataLayer.push(arguments); }
   function emit(name) {
     if (!active || !saved()?.yes) return;
-    tag('event', name, { ...page(), send_to: id });
+    tag('event', name, { ...page(), ...(name === 'page_view' ? acquisition() : {}), send_to: id });
   }
   function view() {
     if (!active) return;
@@ -95,10 +96,13 @@
       ad_user_data: 'denied', ad_personalization: 'denied' };
     tag('consent', 'default', denied);
     tag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+    // Set privacy defaults before initialization, including for Google's managed container.
+    const config = { send_page_view: false, ...page(), ...acquisition(),
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_expires: lifetime, cookie_update: false, cookie_domain: domain, cookie_flags: 'SameSite=Lax;Secure' };
+    tag('set', config);
     tag('js', new Date());
-    tag('set', { ...page(), allow_google_signals: false, allow_ad_personalization_signals: false,
-      cookie_expires: lifetime, cookie_update: false, cookie_domain: domain, cookie_flags: 'SameSite=Lax;Secure' });
-    tag('config', id, { send_page_view: false, ...page(), ...acquisition() });
+    tag('config', id, config);
     view();
     const script = document.createElement('script');
     script.async = true;
