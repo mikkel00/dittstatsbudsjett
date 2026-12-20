@@ -9,6 +9,7 @@
   'use strict';
   if (window.StatsatlasAnalyse) return;
   const id = 'G-15L2W60NS1', ready = 'yes';
+  const container = 'GTM-MTGSQ4CS';
   const domain = 'dittstatsbudsjett.no';
   const enabled = ready === 'yes' && /^G-[A-Z0-9]{6,16}$/.test(id) &&
     !/^G-X+$/.test(id) && [domain, 'www.' + domain].includes(location.host) &&
@@ -101,13 +102,13 @@
       allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_expires: lifetime, cookie_update: false, cookie_domain: domain, cookie_flags: 'SameSite=Lax;Secure' };
     tag('set', config);
-    tag('js', new Date());
-    tag('config', id, config);
+    // GTM initializes our only GA4 destination. A separate gtag config would initialize it again.
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     view();
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
     document.head.append(script);
   }
 
