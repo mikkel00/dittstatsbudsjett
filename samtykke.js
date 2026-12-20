@@ -7,7 +7,7 @@
 (() => {
   'use strict';
   if (window.StatsatlasAnalyse) return;
-  const id = '', ready = 'no';  // Aktiver først etter oppsett av GA4 og ny personverntekst.
+  const id = 'G-15L2W60NS1', ready = 'yes';
   const domain = 'dittstatsbudsjett.no';
   const enabled = ready === 'yes' && /^G-[A-Z0-9]{6,16}$/.test(id) &&
     !/^G-X+$/.test(id) && [domain, 'www.' + domain].includes(location.host) &&
@@ -50,6 +50,7 @@
       if (choice?.version === version && typeof choice.yes === 'boolean' &&
           Number.isFinite(choice.time) && choice.time <= Date.now() &&
           Date.now() < choice.time + lifetime * 1000) return choice;
+      if (choice) localStorage.removeItem(key);
     } catch { /* Valgfri lagring er blokkert. */ }
     return null;
   }
@@ -161,9 +162,9 @@
     box.setAttribute('aria-labelledby', 'sa-heading');
     box.innerHTML = `
       <h2 id="sa-heading" tabindex="-1">Vil du tillate besøksstatistikk?</h2>
-      <p>Med ditt samtykke bruker Statsatlas informasjonskapsler fra Google Analytics i opptil 180 dager.
+      <p>Med ditt samtykke bruker Mikkel Braastad informasjonskapsler fra Google Analytics i opptil 180 dager for å forbedre Statsatlas.
       Google mottar en nettleser-ID og informasjon om enheten, trafikkilden, sidevisninger og bruk av funksjoner.
-      Det hjelper oss å forbedre nettstedet. Vi sender ikke budsjettvalgene dine eller søketeksten.</p>
+      Vi sender ikke beløpene du velger eller teksten du søker etter.</p>
       <p>Du kan bruke hele siden uansett og trekke samtykket tilbake under «Personvernvalg».
       <a href="/personvern.html">Les om personvern</a></p>
       <p role="status"></p>
