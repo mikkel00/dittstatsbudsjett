@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "forsvar",
+    "title": "Forsvar",
+    "question": "Hvor mye brukte Norge på militært forsvar i 2025?",
+    "side": "ut",
+    "path": [
+      "Forsvar, justis og utenriks",
+      "Militært forsvar"
+    ],
+    "scope": "Her inngår blant annet driften av Forsvaret, militært utstyr, forsvarsbygg og militær støtte til Ukraina.",
+    "insight": "To av de største postene var drift av Forsvaret på 51,9 milliarder kroner og større utstyrskjøp og vedlikehold på 45,9 milliarder. Du finner dem i hvert sitt kapittel, 1720 og 1760.",
+    "caveat": "Militær støtte til Ukraina utgjorde 41,2 milliarder kroner på kapittel 1700, post 79. Denne posten er allerede med i forsvarstallet. Støtten til Ukraina og naboland under internasjonal bistand føres separat."
+  },
+  {
+    "slug": "sykehus",
+    "title": "Sykehus og spesialisthelsetjenester",
+    "question": "Hvor mye brukte staten på spesialisthelsetjenesten i 2025?",
+    "side": "ut",
+    "path": [
+      "Helse og omsorg",
+      "Spesialisthelsetjenester"
+    ],
+    "scope": "Beløpet omfatter statens utgifter til de regionale helseforetakene og egne tilskudd til blant annet rehabilitering, psykisk helse og rustiltak.",
+    "insight": "De fire helseregionene fikk til sammen 175,5 milliarder kroner i basisbevilgninger. I tillegg gikk 32,1 milliarder til innsatsstyrt finansiering, der beløpet avhenger av behandlingsaktiviteten. Du finner begge deler i kapittel 732, postene 72 til 76.",
+    "caveat": "For å sammenligne regionene kan du se på de fire basisbevilgningene. De viser bare en del av finansieringen. De samlede utgiftene til hvert sykehus fremgår av sykehusenes egne regnskaper."
+  },
+  {
+    "slug": "samferdsel",
+    "title": "Samferdsel",
+    "question": "Hvor mye brukte staten på innenlands transport i 2025?",
+    "side": "ut",
+    "path": [
+      "Utdanning, kultur og samferdsel",
+      "Innenlands transport"
+    ],
+    "scope": "Utvalget dekker blant annet veier, jernbane, luftfart og tilskudd til transport i byområder.",
+    "insight": "Hva kostet mest, å holde riksveiene i stand eller å investere i dem? Drift og vedlikehold lå 45,6 millioner kroner over investeringene. Begge utgiftspostene var på rundt 11 milliarder kroner. Du finner dem i kapittel 1320, post 22 og 30.",
+    "caveat": "De to postene dekker bare deler av statens veiutgifter. Tilskuddet til Nye Veier på 6,8 milliarder kroner står for eksempel i et eget kapittel, 1321."
+  },
+  {
+    "slug": "bistand",
+    "title": "Internasjonal bistand",
+    "question": "Hvor mye gikk til internasjonal bistand i statsregnskapet for 2025?",
+    "side": "ut",
+    "path": [
+      "Forsvar, justis og utenriks",
+      "Internasjonal bistand"
+    ],
+    "scope": "Dette er utgiftene under internasjonal bistand i statsregnskapet. De omfatter både støtte til bestemte regioner og tiltak innen blant annet nødhjelp, helse og matsikkerhet.",
+    "insight": "Av 16,8 milliarder kroner i regionbevilgninger gikk 12,2 milliarder til posten «Ukraina og naboland». Det tilsvarer om lag 72 prosent av regionbevilgningene. Militær støtte til Ukraina hører til under forsvar.",
+    "caveat": "En del av utgiftene påløp i Norge. Kapittel 179 omfatter 3,0 milliarder kroner til flyktningtiltak her i landet. Det er derfor misvisende å lese hele beløpet som penger sendt til utlandet."
+  },
+  {
+    "slug": "alderspensjon",
+    "title": "Alderspensjon",
+    "question": "Hvor mye betalte folketrygden ut i alderspensjon i 2025?",
+    "side": "ut",
+    "path": [
+      "Folketrygden",
+      "Alderspensjon"
+    ],
+    "scope": "Kapittel 2670 «Alderdom» samler folketrygdens utbetalinger av grunnpensjon, tilleggspensjon, inntektspensjon og ulike tillegg.",
+    "insight": "Tilleggspensjon alene utgjorde 194,1 milliarder kroner, mer enn dobbelt så mye som grunnpensjonen på 95,5 milliarder. Samlet gikk 47,5 prosent av folketrygdens utgifter til alderspensjon.",
+    "caveat": "De fire postene viser ulike pensjonsdeler. Ingen av dem forteller hva en enkelt pensjonist fikk utbetalt. Tjenestepensjon fra arbeidsgiver og privat pensjonssparing ligger utenfor dette kapitlet."
+  },
+  {
+    "slug": "justis",
+    "title": "Politi og justis",
+    "question": "Hvor mye brukte staten på justissektoren i 2025?",
+    "side": "ut",
+    "path": [
+      "Forsvar, justis og utenriks",
+      "Justissektoren"
+    ],
+    "scope": "Utgiftene omfatter politiet, domstolene, kriminalomsorgen, beredskap og utlendingsforvaltning.",
+    "insight": "Kapittel 440 «Politiet» utgjorde 26,1 milliarder kroner, eller 43,8 prosent av justissektorens utgifter. Av dette gikk 24,8 milliarder til drift. Til sammenligning var utgiftene til kriminalomsorgen 6,7 milliarder.",
+    "caveat": "Politiets sikkerhetstjeneste (PST) har et eget kapittel, 444. De 1,9 milliardene til PST er med i summen for justissektoren, men ligger utenfor kapittel 440."
+  },
+  {
+    "slug": "merverdiavgift",
+    "title": "Merverdiavgift",
+    "question": "Hvor mye fikk staten inn i moms i 2025?",
+    "side": "inn",
+    "path": [
+      "Merverdiavgift",
+      "Merverdiavgift på varer og tjenester"
+    ],
+    "scope": "Moms er et annet navn på merverdiavgift (mva.). Her ser du statens bokførte inntekter fra avgiften på varer og tjenester i kapittel 5521, post 70.",
+    "insight": "Stortinget la opprinnelig til grunn 409,3 milliarder kroner i momsinntekter. Da året var omme, lå inntektene 11,4 milliarder lavere. Sammenligner du med det siste budsjettanslaget på 401,5 milliarder, var forskjellen 3,6 milliarder.",
+    "caveat": "Mange virksomheter gjør opp moms annenhver måned, og noen får penger tilbake. I mai var det bokførte nettobeløpet negativt. Når du sammenligner måneder, bør du ta hensyn til når virksomhetene gjør opp avgiften."
+  }
+]

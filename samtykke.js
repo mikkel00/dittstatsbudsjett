@@ -26,6 +26,14 @@
     ['kilder', ['/kilder.html', 'Kilder og metode']],
     ['folketrygden', ['/folketrygden.html', 'Folketrygden']],
     ['oljeinntekter', ['/oljeinntekter.html', 'Oljeinntekter']],
+    ['forsvar', ['/forsvar.html', 'Forsvar']],
+    ['sykehus', ['/sykehus.html', 'Sykehus og spesialisthelsetjenester']],
+    ['samferdsel', ['/samferdsel.html', 'Samferdsel']],
+    ['bistand', ['/bistand.html', 'Internasjonal bistand']],
+    ['alderspensjon', ['/alderspensjon.html', 'Alderspensjon']],
+    ['justis', ['/justis.html', 'Politi og justis']],
+    ['merverdiavgift', ['/merverdiavgift.html', 'Merverdiavgift']],
+    ['temaer', ['/temaer.html', 'Temaer i statsregnskapet']],
     ['personvern', ['/personvern.html', 'Personvern']]
   ]);
   function page() {
