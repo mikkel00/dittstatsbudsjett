@@ -1,6 +1,6 @@
 /*
  * Statsatlas, én GA4-nettstrøm, uten andre tagger. Slå av utvidet måling,
- * Google-signaler og annonsekoblinger i GA4 før data-ready settes til yes.
+ * Google-signaler og annonsekoblinger i GA4 før ready settes til 'yes'.
  * <button type="button" data-samtykke hidden>Personvernvalg</button> er valgfri.
  * Kall StatsatlasAnalyse.hendelse med ett av navnene under, aldri beløp/søk.
  */
@@ -13,7 +13,7 @@
     !/^G-X+$/.test(id) && [domain, 'www.' + domain].includes(location.host) &&
     location.protocol === 'https:';
   const events = new Set(['budsjett_endret', 'budsjett_lastet_ned',
-    'kommune_sokt', 'regnskap_lastet_ned']);
+    'kommune_sokt', 'regnskap_lastet_ned', 'detaljer_lastet_ned']);
   const sections = new Map([
     ['', ['/', 'Statsatlas']],
     ['regnskap', ['/', 'Statsregnskapet 2025']],
@@ -29,7 +29,13 @@
   function page() {
     const hash = location.hash.slice(1).split('?')[0];
     const path = location.pathname.replace(/index\.html$/, '').split('/')[1].replace(/\.html$/, '');
-    const section = hash==='regnskap' && ['folketrygden','oljeinntekter'].includes(path) ? path : hash || path;
+    let section = hash || path;
+    if (hash === 'regnskap' && ['folketrygden','oljeinntekter'].includes(path)) {
+      const params = new URLSearchParams(location.hash.split('?')[1]);
+      const group = params.get('n') ?? (params.get('side')==='ut' ? 'Folketrygden' : 'Olje og gass');
+      if (!params.has('tema') && !params.has('omfang') &&
+          group === (path==='folketrygden' ? 'Folketrygden' : 'Olje og gass')) section = path;
+    }
     const [route, title] = sections.get(section) || sections.get(path) || sections.get('');
     return { page_location: 'https://' + domain + route, page_title: title,
       page_referrer: '', ignore_referrer: true };
@@ -64,6 +70,22 @@
     hendelse(name) { if (events.has(name)) emit(name); }
   });
 
+  // Only fixed campaign labels. Never forward arbitrary URL values, click IDs or search terms.
+  function acquisition() {
+    const query = new URLSearchParams(location.search);
+    if (query.get('utm_source')==='google' && query.get('utm_medium')==='cpc' &&
+        query.get('utm_campaign')==='statsatlas_simulator') {
+      return { campaign_source:'google', campaign_medium:'cpc', campaign_name:'statsatlas_simulator' };
+    }
+    if (query.has('gclid') || query.has('gbraid') || query.has('wbraid') || query.has('utm_medium')) return {};
+    try {
+      const from = new URL(document.referrer);
+      if (from.protocol==='https:' && ['google.no','www.google.no','google.com','www.google.com'].includes(from.hostname)) {
+        return { campaign_source:'google', campaign_medium:'organic' };
+      }
+    } catch { /* No usable referrer. */ }
+    return {};
+  }
   function start() {
     if (active || !saved()?.yes) return;
     active = true;
@@ -75,7 +97,7 @@
     tag('js', new Date());
     tag('set', { ...page(), allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_expires: lifetime, cookie_update: false, cookie_domain: domain, cookie_flags: 'SameSite=Lax;Secure' });
-    tag('config', id, { send_page_view: false, ...page() });
+    tag('config', id, { send_page_view: false, ...page(), ...acquisition() });
     view();
     const script = document.createElement('script');
     script.async = true;
@@ -140,7 +162,7 @@
     box.innerHTML = `
       <h2 id="sa-heading" tabindex="-1">Vil du tillate besøksstatistikk?</h2>
       <p>Med ditt samtykke bruker Statsatlas informasjonskapsler fra Google Analytics i opptil 180 dager.
-      Google mottar en nettleser-ID og informasjon om enheten, sidevisninger og bruk av funksjoner.
+      Google mottar en nettleser-ID og informasjon om enheten, trafikkilden, sidevisninger og bruk av funksjoner.
       Det hjelper oss å forbedre nettstedet. Vi sender ikke budsjettvalgene dine eller søketeksten.</p>
       <p>Du kan bruke hele siden uansett og trekke samtykket tilbake under «Personvernvalg».
       <a href="/personvern.html">Les om personvern</a></p>

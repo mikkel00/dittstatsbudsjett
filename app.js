@@ -198,7 +198,7 @@
       const p=r.p;
       rows.push([2025,i+1,labelForSide(p.side),p.group,p.sub,p.ch,p.chapter,p.post,p.title,r.under||r.id,detail.under[r.under],r.org,detail.orgs[r.org],r.unit,detail.units[r.unit],r.art,detail.arts[r.art],nok(r.base[i]),nok(r.base[i]*(p.side==='inn'?-1:1)),...(edit?[nok(r.months[i]),nok(r.months[i]-r.base[i])]:[])]);
     }
-    saveFile(rows,'Detaljer_'+(n.p.ch+n.p.post));
+    saveFile(rows,'Detaljer_'+(n.p.ch+n.p.post),'detaljer_lastet_ned');
   }
   function overviewExport(){
     const nok=v=>v==null?'':v.toFixed(2).replace('.',',');
@@ -209,12 +209,15 @@
       grouped.set(r.p,(grouped.get(r.p)||0)+r.value);
     }
     for(const [p,c] of grouped)rows.push([labelForSide(p.side),p.group,p.sub,p.ch,p.chapter,p.post,p.title,p.dept,p.area,p.category,nok(p.amount),nok(p.original),nok(p.revised),...(edit?[nok(c/100),nok((c-Math.round(p.amount*100))/100)]:[])]);
-    saveFile(rows,edit?'Mitt_statsbudsjett':labelForSide(active.side));
+    saveFile(rows,edit?'Mitt_statsbudsjett':labelForSide(active.side),
+      edit?'budsjett_lastet_ned':'regnskap_lastet_ned');
   }
-  function saveFile(rows,name){
+  function saveFile(rows,name,eventName){
     const text=rows.map(line=>line.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');
     const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));
-    const a=link('',url);a.download=name+'_2025_'+active.scope+'.csv';document.body.append(a);a.click();a.remove();window.StatsatlasAnalyse?.hendelse(edit?'budsjett_lastet_ned':'regnskap_lastet_ned');setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const a=link('',url);a.download=name+'_2025_'+active.scope+'.csv';document.body.append(a);a.click();a.remove();
+    window.StatsatlasAnalyse?.hendelse(eventName);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function changes(){
     const box=dialog('Mine endringer','Listen viser det siste grepet øverst. Kronebeløpet viser effekten da du gjorde endringen. Når du fjerner et valg, regnes de øvrige valgene gjennom på nytt.');
@@ -548,7 +551,8 @@
     document.querySelectorAll('.main-nav a').forEach(a=>{const on=a.dataset.page===st.page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     const initialSection=entry.split('?')[0]===st.page;
     const note=id('reading-guide');
-    if(note)note.hidden=!initialSection;
+    const entryGroup=new URLSearchParams(entry.split('?')[1]).get('n');
+    if(note)note.hidden=!initialSection||!!entryGroup&&(st.scope!=='ordinary'||st.topic||st.path[0]!==entryGroup);
     const budgetNav=$('[data-page=budsjett]');budgetNav.href=menuUrl('budsjett',lastBudget);
     const firstNav=document.querySelector('[data-page=regnskap]');
     if(away){
@@ -584,11 +588,9 @@
     if(edit)lastBudget=route();else lastReg=route();
     budgetNav.href=menuUrl('budsjett',lastBudget);firstNav.href=menuUrl('regnskap',lastReg);
     id('heading').innerHTML=edit?'Mitt statsbudsjett':'Statsregnskapet <span>2025</span>';
-    const topicTitle=!edit&&!st.topic&&st.scope==='ordinary'&&st.path.length===1&&
-      ((location.pathname==='/folketrygden.html'&&st.path[0]==='Folketrygden')||
-      (location.pathname==='/oljeinntekter.html'&&st.path[0]==='Olje og gass'));
+    const topicTitle=!edit&&!st.topic&&st.scope==='ordinary'&&st.path.length===1&&st.path[0]===entryGroup;
     if(topicTitle)id('heading').textContent=st.path[0]+' i 2025';
-    document.title=initialSection&&(!location.pathname.match(/(folketrygden|oljeinntekter)\.html$/)||topicTitle)
+    document.title=initialSection&&(!entryGroup||topicTitle)
       ?entryTitle:id('heading').textContent+' · Statsatlas';
     $('.hero-badge').innerHTML='<span></span> '+(edit?'Simulator · Regnskap 2025':'Endelig regnskap');
     $('.hero p').textContent=edit?'Start med det staten faktisk brukte og fikk inn i 2025. Se hvordan valgene dine påvirker balansen.':'Hvor kommer statens penger fra, og hva går de til?';
