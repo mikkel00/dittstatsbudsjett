@@ -14,21 +14,21 @@
   box-sizing: border-box;
 }
 .method-page h1, .method-page h2 { color: var(--mp-ink); line-height: 1.15; text-wrap: balance; }
-.method-page h1 { margin: 0 0 14px; font-size: clamp(2.05rem, 5.2vw, 3.5rem); letter-spacing: -.045em; }
-.method-page h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; }
+.method-page h1 { margin: 0 0 14px; font-size: clamp(2.05rem, 5.2vw, 3.5rem); letter-spacing:-.018em; }
+.method-page h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing:-.018em; }
 .method-page p { max-width: 74ch; margin: 0; }
 .method-page .mp-intro { max-width: 61ch; margin: 0; font-size: clamp(1.06rem, 2vw, 1.25rem); color: var(--mp-muted); }
 .method-page .mp-facts { display: flex; flex-wrap: wrap; gap: 18px 38px; margin: 28px 0 0; padding: 20px 0; border-top: 1px solid var(--mp-rule); border-bottom: 1px solid var(--mp-rule); }
 .method-page .mp-facts div { display: flex; flex-direction: column-reverse; }
 .method-page .mp-facts dt { color: var(--mp-muted); font-size: .86rem; }
-.method-page .mp-facts dd { color: var(--mp-forest); font-size: 1.55rem; line-height: 1.25; font-weight: 650; font-variant-numeric: tabular-nums; margin: 0; }
+.method-page .mp-facts dd { color: var(--mp-forest); font-size: 1.55rem; line-height: 1.25; font-weight: 650; ; margin: 0; }
 .method-page .mp-section { margin-top: clamp(36px, 6vw, 58px); }
-.method-page .mp-table-wrap { margin: 16px 0 12px; overflow: hidden; border: 1px solid var(--mp-rule); border-radius: 12px; }
+.method-page .mp-table-wrap { margin: 16px 0 12px; overflow: hidden; border: 1px solid var(--mp-rule); border-radius:0; }
 .method-page table { border: 0; border-collapse: collapse; width: 100%; background: #fff; font-size: .96rem; line-height: 1.4; }
 .method-page table th, .method-page table td { padding: 11px clamp(10px, 2vw, 19px); border: 0; border-bottom: 1px solid var(--mp-rule); text-align: left; }
 .method-page table thead th { background: #e8efeb; color: var(--mp-forest); font-weight: 650; }
 .method-page table tbody th { font-weight: 400; }
-.method-page table thead th:last-child, .method-page table td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.method-page table thead th:last-child, .method-page table td { text-align: right; white-space: nowrap; ; }
 .method-page table .mp-mid th, .method-page table .mp-mid td { font-weight: 650; }
 .method-page table .mp-total th, .method-page table .mp-total td { color: var(--mp-forest); background: #edf3ee; font-weight: 700; border: 0; }
 .method-page .mp-note { color: var(--mp-muted); font-size: .9rem; line-height: 1.5; }

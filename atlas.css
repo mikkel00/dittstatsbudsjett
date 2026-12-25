@@ -4,7 +4,7 @@
 }
 .top-tools {display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
 .global-search,#theme {height:38px}
-#theme,.trail-controls button,.info-close {background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+#theme,.trail-controls button,.info-close {background:var(--card);border:1px solid var(--line);border-radius:0;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
 #theme {font-weight:550;font-size:.875rem;padding:0 12px;min-width:84px}
 #theme svg {width:17px;height:17px}
 #theme .sun,[data-theme=dark] #theme .moon {display:none}
@@ -29,7 +29,7 @@
 .legend {min-width:0}
 .legend .leg-name {overflow-wrap:anywhere}
 .dist-head {margin-right:29px}
-.xr-frame .xr-row,.dfo-detail .dfo-item {border-radius:6px}
+.xr-frame .xr-row,.dfo-detail .dfo-item {border-radius:0}
 .xr-frame .xr-row-txt {min-width:0}
 .xr-frame .xr-row-name {min-width:0}
 .xr-frame .xr-row:hover .xr-row-name,.dfo-detail .dfo-item:hover .dfo-name {color:var(--tone);text-decoration:underline;text-underline-offset:3px}
@@ -38,7 +38,7 @@
 .xr-frame .xr-stats {margin-bottom:10px}
 .xr-frame .xr-list-title {font-size:1rem}
 .xr-frame .xr-geo-text {font-size:.875rem}
-.book-selected {justify-content:space-between;gap:4px;padding:10px 12px;background:var(--tint);margin:4px 0 14px;border-radius:9px}
+.book-selected {justify-content:space-between;gap:4px;padding:10px 12px;background:var(--tint);margin:4px 0 14px;border-radius:0}
 .book-selected small,.book-selected strong {display:block;overflow-wrap:anywhere}
 .book-selected small {color:var(--muted);font-size:.8rem;margin-bottom:2px}
 .book-selected strong {font-size:.98rem;line-height:1.25;font-weight:620}
@@ -53,23 +53,23 @@
 .geo-explorer .geo-crumb {position:sticky;top:0;background:var(--card);padding:9px 0;z-index:3}
 .geo-explorer {padding-top:24px}
 .geo-explorer .geo-select {appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23638978' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 12px) 50%}
-.trail {position:sticky;top:0;z-index:7;min-width:0;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:13px;margin:-3px 0 14px;padding:7px 12px;box-shadow:0 3px 12px #11291a07}
+.trail {position:sticky;top:0;z-index:7;min-width:0;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:0;margin:-3px 0 14px;padding:7px 12px;box-shadow:none}
 .trail-items,.trail-controls {display:flex;align-items:center;gap:7px;min-width:0}
 .trail-controls {flex-shrink:0}
 .trail-controls button {min-height:34px;padding:6px 12px;font-size:.85rem;color:var(--tone);font-weight:620}
 .trail-controls .trail-open {width:34px;padding:0}
 .trail-controls .trail-open[aria-expanded=true] {background:var(--soft)}
-.trail-node {padding:5px 10px;border:0;border-radius:7px;background:transparent;min-width:0;display:block;text-align:left;line-height:1.28;flex:0 1 auto;font-size:.9rem;font-weight:600;color:var(--muted)}
+.trail-node {padding:5px 10px;border:0;border-radius:0;background:transparent;min-width:0;display:block;text-align:left;line-height:1.28;flex:0 1 auto;font-size:.9rem;font-weight:600;color:var(--muted)}
 .trail-node:first-child {flex-shrink:0}
 .trail-node span,.trail-node small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trail-node small {font-size:.775rem;font-variant-numeric:tabular-nums;font-weight:480;color:var(--muted);margin-top:1px}
+.trail-node small {font-size:.775rem;font-weight:480;color:var(--muted);margin-top:1px}
 .trail-node[aria-current] {background:var(--highlight);color:var(--tone);font-weight:700}
 button.trail-node:hover {color:var(--tone);background:var(--tint)}
 button.trail-node:hover span {text-decoration:underline;text-underline-offset:3px}
 .trail-sep {font-size:1.2rem;color:var(--hint);line-height:1}
 .trail.expanded {min-height:var(--trail-height);align-items:center;justify-content:flex-end}
 .trail.expanded::before {content:'Hele stien';font-weight:620;margin-right:auto;padding:0 8px}
-.trail.expanded .trail-items {position:absolute;top:calc(100% + 5px);right:0;width:min(100%,680px);display:flex;flex-direction:column;gap:3px;align-items:stretch;max-height:min(66vh,560px);overflow:auto;padding:10px;border-radius:12px;background:var(--card);box-shadow:0 14px 40px #0c241a26;border:1px solid var(--rule)}
+.trail.expanded .trail-items {position:absolute;top:calc(100% + 5px);right:0;width:min(100%,680px);display:flex;flex-direction:column;gap:3px;align-items:stretch;max-height:min(66vh,560px);overflow:auto;padding:10px;border-radius:0;background:var(--card);box-shadow:none;border:1px solid var(--rule)}
 .trail.expanded .trail-node {width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px}
 .trail.expanded .trail-node small {flex-shrink:0}
 .trail.expanded .trail-node span {white-space:normal;overflow-wrap:anywhere}
@@ -79,18 +79,18 @@ button.trail-node:hover span {text-decoration:underline;text-underline-offset:3p
 .workspace-tools {scroll-margin-top:13px}
 body:has(dialog[open]) {overflow:hidden}
 .info-box,.info-box * {box-sizing:border-box}
-.info-box {margin:auto;width:min(480px,calc(100% - 26px));max-height:88dvh;padding:23px 27px 24px;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 90px #041d1750;line-height:1.5;overflow-wrap:anywhere}
-.info-box::backdrop {background:#09231d66;backdrop-filter:blur(3px)}
+.info-box {margin:auto;width:min(480px,calc(100% - 26px));max-height:88dvh;padding:23px 27px 24px;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0;box-shadow:none;line-height:1.5;overflow-wrap:anywhere}
+.info-box::backdrop {background:#09231d66;}
 .info-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.info-head span {font-size:.8rem;font-weight:700;letter-spacing:.065em;text-transform:uppercase;color:var(--tone)}
+.info-head span {font-size:.8rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--tone)}
 .info-close {height:32px;width:32px;flex:none;font-size:1.5rem;border-radius:50%;line-height:1}
-.info-box h2 {font-size:1.62rem;letter-spacing:-.045em;line-height:1.13;margin:0}
+.info-box h2 {font-size:1.62rem;letter-spacing:-.018em;line-height:1.13;margin:0}
 .info-context {margin:5px 0 0;color:var(--muted);font-size:.9rem}
 .info-copy {font-size:1rem;margin:16px 0;line-height:1.55}
-.info-amounts {display:flex;flex-wrap:wrap;gap:9px 20px;padding:13px 15px;border-radius:10px;background:var(--tint);margin:16px 0 0}
+.info-amounts {display:flex;flex-wrap:wrap;gap:9px 20px;padding:13px 15px;border-radius:0;background:var(--tint);margin:16px 0 0}
 .info-amounts div {flex:1 0 auto}
 .info-amounts dt {font-size:.8rem;color:var(--muted)}
-.info-amounts dd {margin:0;font-weight:650;font-size:1.08rem;letter-spacing:-.03em}
+.info-amounts dd {margin:0;font-weight:650;font-size:1.08rem;letter-spacing:-.018em}
 .info-breakdown h3 {margin:20px 0 4px;font-size:.875rem}
 .info-line {display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.875rem;padding:6px 0;border-top:1px solid var(--line)}
 .info-line b {font-size:.835rem;white-space:nowrap;font-weight:630}
@@ -124,7 +124,7 @@ body:has(dialog[open]) {overflow:hidden}
   .kpi-label .info-dot {width:22px;height:22px;margin:0 -3px -1px}
   .kpi-label span {width:100%;min-height:3.4em;overflow-wrap:anywhere}
   .kpi {justify-content:space-between}
-  .trail {border-radius:10px;margin:0 0 10px;flex-direction:column;gap:2px;align-items:stretch}
+  .trail {border-radius:0;margin:0 0 10px;flex-direction:column;gap:2px;align-items:stretch}
   .trail-items {flex-wrap:wrap;gap:2px 4px;padding-right:35px}
   .trail-controls {position:absolute;right:5px;top:5px;display:flex;flex-direction:column-reverse;gap:2px}
   .trail-controls .trail-back {font-size:.77rem;position:absolute;top:100%;right:0;padding:0 5px;min-height:26px;white-space:nowrap;display:none}

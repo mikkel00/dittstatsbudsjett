@@ -34,10 +34,10 @@
   quick.forEach(b => { b.onclick = () => { input.value = number(+b.dataset.amount); update(+b.dataset.amount); }; });
 
   async function picture() {
-    await Promise.all(['500 34px "DM Sans"', '800 34px "DM Sans"'].map(f => document.fonts.load(f)));
+    await Promise.all(['500 34px "Schibsted Grotesk"', '800 34px "Schibsted Grotesk"'].map(f => document.fonts.load(f)));
     const c = document.createElement('canvas'), g = c.getContext('2d');
     c.width = 1080; c.height = 1350;
-    const text = (t, x, y, font, align = 'left') => { g.font = font + ' "DM Sans",Arial,sans-serif'; g.textAlign = align; g.fillText(t, x, y); };
+    const text = (t, x, y, font, align = 'left') => { g.font = font + ' "Schibsted Grotesk",Arial,sans-serif'; g.textAlign = align; g.fillText(t, x, y); };
     g.fillStyle = '#c6f24e'; g.fillRect(0, 0, 1080, 1350);
     g.fillStyle = '#0b211b'; text('Hit gikk skatten min', 80, 132, '900 86px');
     g.fillStyle = '#fff'; g.beginPath(); g.moveTo(80, 186); g.lineTo(1000, 186); g.lineTo(1000, 1220);

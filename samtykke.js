@@ -160,16 +160,16 @@
       #sa-valg[hidden], [data-samtykke][hidden] { display:none!important }
       #sa-valg { position:fixed; inset:auto auto max(12px,env(safe-area-inset-bottom)) 50%; transform:translateX(-50%);
         box-sizing:border-box; width:min(570px,calc(100% - 24px)); z-index:2147483645;
-        max-height:80vh; overflow:auto; padding:clamp(16px,3vw,24px); border:1px solid #a8bec6;
-        background:#f6f9f6; color:#162e29; border-radius:18px; box-shadow:0 12px 46px #041e343d;
-        font:400 16px/1.5 "DM Sans",system-ui,sans-serif; text-align:left; color-scheme:light }
-      #sa-valg h2 { margin:0; font:650 21px/1.3 "DM Sans",system-ui,sans-serif; color:inherit }
+        max-height:80vh; overflow:auto; padding:clamp(16px,3vw,24px); border:2px solid #10201b;
+        background:#fff; color:#10201b;
+        font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; text-align:left; color-scheme:light }
+      #sa-valg h2 { margin:0; font:650 21px/1.3 "Schibsted Grotesk",system-ui,sans-serif; color:inherit }
       #sa-valg p { margin:10px 0; font:inherit; color:inherit }
-      #sa-valg a { color:#195642; text-decoration:underline }
+      #sa-valg a { color:#10201b; text-decoration:underline }
       #sa-valg div { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
-      #sa-valg button { flex:1 1 120px; min-height:46px; background:#174e41; border:1px solid #174e41;
-        padding:10px; font:600 16px/1.25 "DM Sans",system-ui,sans-serif; color:white; border-radius:9px; cursor:pointer }
-      #sa-valg button:hover { background:#103d34 }
+      #sa-valg button { flex:1 1 120px; min-height:46px; background:#10201b; border:2px solid #10201b;
+        padding:10px; font:700 16px/1.25 "Schibsted Grotesk",system-ui,sans-serif; color:white; cursor:pointer }
+      #sa-valg button:hover { background:#c6f24e; color:#10201b }
       #sa-valg :focus-visible, [data-samtykke]:focus-visible { outline:3px solid #b54c00; outline-offset:3px }
     `;
     document.head.append(style);

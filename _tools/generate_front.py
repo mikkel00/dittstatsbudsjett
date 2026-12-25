@@ -19,7 +19,7 @@ def shell(path,title,desc,schema,scripts,body,early=''):
 <html lang="nb">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#103d34">{early}
+<meta name="theme-color" content="#ffffff">{early}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
@@ -34,9 +34,9 @@ def shell(path,title,desc,schema,scripts,body,early=''):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
-<script src="/theme.js"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/tema.css"><link rel="stylesheet" href="/forside.css">
-<script defer src="/samtykke.js?v=tema3"></script>{scripts}
+<script src="/theme.js?v=2"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=2"><link rel="stylesheet" href="/atlas.css?v=2"><link rel="stylesheet" href="/tema.css?v=2"><link rel="stylesheet" href="/forside.css?v=2"><link rel="stylesheet" href="/felles.css?v=2">
+<script defer src="/samtykke.js?v=tema4"></script>{scripts}
 </head>
 <body class="topic-shell">
 {nav}{body}
@@ -59,6 +59,13 @@ hundred={g:int(x) for g,x in exact.items()}
 for g in sorted(exact,key=lambda g:exact[g]-hundred[g],reverse=True)[:100-sum(hundred.values())]:hundred[g]+=1
 coins=''.join(f'<i class="k{i}{"" if i==0 else " dim"}"></i>'*hundred[n[0]] for i,n in enumerate(notes))
 picks=''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}" data-note="{esc(n[2])}" data-link="{n[3]}"><i class="k{i}" aria-hidden="true"></i><span>{n[1]}</span><strong>{hundred[n[0]]} kr</strong></button>\n' for i,n in enumerate(notes))
+# Sider som ikke finnes ennå, hoppes over.
+ways=''.join(f'<a href="/{f}"><strong>{t}</strong><span>{d}</span></a>' for f,t,d in [
+ ('kvittering.html','Få kvittering på skatten din','Skriv inn et beløp og se hvor pengene går.'),
+ ('statsbudsjettet-2026.html','Se budsjettet for 2026','Hva staten planla å bruke i år.'),
+ ('historikk.html','Følg utviklingen over tid','Se hva som har vokst og krympet.'),
+ ('lag-ditt-eget-statsbudsjett.html','Lag ditt eget statsbudsjett','Kutt, øk og se hva som skjer med balansen.'),
+ ('kommune.html','Finn kommunen din','Se penger fra staten der du bor.')] if (root/f).exists() or f=='kvittering.html')
 a,b,c,d,e=whole(ut).split('\u00a0')
 second=round(ut/100/365/86400)
 links=re.search(r'<nav class="topic-links".*?</nav>',template,re.S).group()
@@ -76,11 +83,7 @@ front=f'''<main id="main-content" tabindex="-1">
 <div><div class="f-picks">{picks}</div>
 <p class="f-note" aria-live="polite"><span id="f-note">{notes[0][2]}</span> <a id="f-more" href="{notes[0][3]}">Se mer</a></p></div></div>
 </section>
-<section class="f-cards" aria-label="Prøv selv">
-<a class="lime" href="/kvittering.html"><strong>Få kvittering på skatten din</strong><span>Skriv inn et beløp</span></a>
-<a class="orange" href="/lag-ditt-eget-statsbudsjett.html"><strong>Lag ditt eget statsbudsjett</strong><span>Kutt, øk og se hva som skjer</span></a>
-<a class="blue" href="/kommune.html"><strong>Finn kommunen din</strong><span>Se penger fra staten</span></a>
-</section>
+<nav class="f-ways" aria-label="Prøv selv">{ways}</nav>
 <section class="f-deep"><h2>Vil du grave dypere?</h2>
 <p>Staten fikk inn {bn(totals['inn'])} milliarder kroner og brukte {bn(ut)} i 2025, før lån og overføringer til og fra Oljefondet. I statsregnskapet kan du følge pengene helt ned til den enkelte posten.</p>
 <p><a class="f-button" href="/regnskap.html">Utforsk statsregnskapet 2025</a></p>
@@ -136,3 +139,5 @@ receipt=f'''<main id="main-content" class="r-page" tabindex="-1"><div class="she
 (root/'kvittering.html').write_text(shell('/kvittering.html',title,desc,
  {'@context':'https://schema.org','@type':'WebPage','url':base+'/kvittering.html','name':'Hvor går skatten din?','description':desc,'inLanguage':'nb-NO','isPartOf':{'@type':'WebSite','url':base+'/','name':'Statsatlas'},'citation':db['sources']['report']},
  '<script defer src="/kvittering.js"></script>',receipt))
+import meny
+meny.run()
