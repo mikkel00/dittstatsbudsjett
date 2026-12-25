@@ -135,3 +135,6 @@
  .topic-row .sum{font-size:.85rem}
 }
 .jump{display:none}@media(max-width:790px){.topic-links.jump{display:flex;padding:4px 0 16px}.directory section{scroll-margin-top:22px}}
+.sa-guide .topic-row{color:var(--ink)}
+.sa-guide .topic-rows{max-width:760px;margin:16px 0 22px}
+.sa-guide h2:not(:first-child){margin-top:24px}

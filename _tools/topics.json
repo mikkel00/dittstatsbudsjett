@@ -88,7 +88,17 @@
     ],
     "scope": "Moms er et annet navn på merverdiavgift (mva.). Her ser du statens bokførte inntekter fra avgiften på varer og tjenester i kapittel 5521, post 70.",
     "insight": "Stortinget la opprinnelig til grunn 409,3 milliarder kroner i momsinntekter. Da året var omme, lå inntektene 11,4 milliarder lavere. Sammenligner du med det siste budsjettanslaget på 401,5 milliarder, var forskjellen 3,6 milliarder.",
-    "caveat": "Mange virksomheter gjør opp moms annenhver måned, og noen får penger tilbake. I mai var det bokførte nettobeløpet negativt. Når du sammenligner måneder, bør du ta hensyn til når virksomhetene gjør opp avgiften."
+    "caveat": "Mange virksomheter gjør opp moms annenhver måned, og noen får penger tilbake. I mai var det bokførte nettobeløpet negativt. Når du sammenligner måneder, bør du ta hensyn til når virksomhetene gjør opp avgiften.",
+    "explain": [
+      {
+        "heading": "Hva er moms?",
+        "text": "Moms er en avgift som er lagt inn i prisen på det meste du kjøper. Butikken krever den inn og betaler den videre til staten, etter å ha trukket fra momsen på egne innkjøp. Til slutt er det derfor forbrukeren som betaler."
+      },
+      {
+        "heading": "Hvor høy er momsen?",
+        "text": "Den vanlige satsen er 25 prosent. Mat og alkoholfri drikke har 15 prosent, og blant annet persontransport, overnatting og kinobilletter har 12 prosent. En vare til 100 kroner uten moms koster altså 125 kroner med vanlig sats. Da er 25 av de 125 kronene moms, eller 20 prosent av det du betaler i kassen."
+      }
+    ]
   },
   {
     "slug": "sykepenger-uforetrygd",
