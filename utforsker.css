@@ -109,4 +109,3 @@
 }
 #flow .corner .listing .item .pick{grid-template-columns:12px minmax(0,1fr);gap:8px}
 @media(max-width:365px){.kpi-inner .kpi-label,.kpi:last-child .kpi-label{font-size:10.5px;letter-spacing:-.03em}.kpi-inner{padding-inline:6px}.trail-all{display:none!important}}
-.trend{display:inline-block;margin-top:12px}

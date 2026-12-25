@@ -497,21 +497,6 @@
     }
     return facts;
   }
-  // Posts that can be followed over time on historikk.html. Shown only when that page is in the menu.
-  const trends={
-    'ut':['alt','alle utgifter'],'inn':['inntekter','alle inntekter'],
-    'Alderspensjon':['alderspensjon','alderspensjon'],'Foreldrepenger og bidragsforskott':['foreldrepenger','foreldrepenger'],'Arbeidsledighet og lønnsgaranti':['dagpenger','dagpenger'],
-    'Spesialisthelsetjenester':['sykehus','sykehus'],'Kommunesektoren mv.':['kommuner','rammetilskudd til kommuner og fylker'],'Kunnskapsformål':['utdanning','universiteter og høyskoler'],
-    'Militært forsvar':['forsvar','forsvar'],'Internasjonal bistand':['bistand','bistand'],'Kulturformål':['kultur','kultur og medier'],
-    'Landbruk og mat':['landbruk','landbruk og mat'],'Klima og miljø':['klima','klima og miljø'],
-    'Olje og gass':['olje','olje og gass'],'Skatt på inntekt og formue':['skatt','skatt på inntekt og formue'],'Merverdiavgift':['mva','moms'],
-    'Arbeidsgiveravgift':['arbeidsgiveravgift','arbeidsgiveravgift'],'Trygdeavgift':['trygdeavgift','trygdeavgift'],'Kjøretøy, drivstoff og fly':['bil','bil og drivstoff'],
-    '2650':['sykepenger','sykepenger'],'2651':['ufore','uføretrygd og AAP'],'2655':['ufore','uføretrygd og AAP'],'0440':['politi','politi'],'0845':['barnetrygd','barnetrygd']
-  };
-  function trend(n){
-    if(!document.querySelector('.main-nav a[href$="historikk.html"]')||active.scope!=='ordinary')return null;
-    return n.path.length?n.path.length<4&&trends[n.path.at(-1)]||null:trends[active.side];
-  }
   function panel(n,role,selected){
     const focus=role==='focus',corner=role==='corner',start=!n.parent;
     const card=el('section','panel branch '+role);
@@ -531,7 +516,6 @@
       const copy=atlas.lookup(n.p,4)?.[0];
       if(copy)card.append(el('p','post-summary',copy));
     }
-    if(focus&&!edit&&!active.topic){const t=trend(n);if(t)card.append(link('Se '+t[1]+' over tid →','/historikk.html#'+t[0],'inline-link trend'))}
     if(focus&&edit)card.append(slider(n,true));
     if(focus){
       if(n.facts.length)card.append(accountingFacts(n));
