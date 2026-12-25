@@ -65,7 +65,7 @@
     '/oljeinntekter.html':'regnskap?side=inn&n=Olje+og+gass'
   };
   const entry=entries[location.pathname]||'regnskap', entryTitle=document.title;
-  const destinations={regnskap:'/',budsjett:'/lag-ditt-eget-statsbudsjett.html',kommune:'/kommune.html',kilder:'/kilder.html'};
+  const destinations={regnskap:'/regnskap.html',budsjett:'/lag-ditt-eget-statsbudsjett.html',kommune:'/kommune.html',kilder:'/kilder.html'};
   const menuUrl=(page,previous)=>destinations[page]+(previous||'');
   function read(){
     const [key,q]=(/^#(?:regnskap|budsjett|kilder|kommune)(?:\?|$)/.test(location.hash)?location.hash.slice(1):entry).split('?'),p=new URLSearchParams(q);
