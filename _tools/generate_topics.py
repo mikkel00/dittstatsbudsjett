@@ -97,7 +97,7 @@ def page(slug,title,desc,heading,body):
 <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>
 <script src="/theme.js?v=2"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=2"><link rel="stylesheet" href="/atlas.css?v=2"><link rel="stylesheet" href="/tema.css?v=2"><link rel="stylesheet" href="/felles.css?v=2">
-<script defer src="/samtykke.js?v=tema4"></script>{scripts}
+<script defer src="/samtykke.js?v=tema5"></script>{scripts}
 </head>
 <body class="topic-shell">
 {head}<main id="main-content" class="shell topic-main">
