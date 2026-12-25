@@ -20,6 +20,7 @@
     ['', ['/', 'Statsatlas']],
     ['regnskap', ['/regnskap.html', 'Statsregnskapet 2025']],
     ['statsregnskapet-2025', ['/regnskap.html', 'Statsregnskapet 2025']],
+    ['statsbudsjettet-2026', ['/statsbudsjettet-2026.html', 'Statsbudsjettet 2026']],
     ['kvittering', ['/kvittering.html', 'Skattekvittering']],
     ['historikk', ['/historikk.html', 'Statsbudsjettet over tid']],
     ['budsjett', ['/lag-ditt-eget-statsbudsjett.html', 'Mitt statsbudsjett']],
