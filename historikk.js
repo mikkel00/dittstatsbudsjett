@@ -122,7 +122,7 @@
     const size = grew > 0 ? `<b>${nf(grew)} prosent mer</b> enn i ${y}` : grew < 0 ? `<b>${nf(-grew)} prosent mindre</b> enn i ${y}` : `<b>like mye</b> som i ${y}`;
     const economy = Math.abs(gap) <= 3 ? 'Økonomien vokste omtrent like mye.' : grew < 0 ? `Økonomien vokste med ${nf(gdp)} prosent.` : `Økonomien vokste ${gap > 0 ? 'mindre' : 'mer'}, med ${nf(gdp)} prosent.`;
     const [a, b] = [share(start), share(last)];
-    return `Staten ${verb} ${reduce(now).join(' ')} i ${years[last]}. Det er ${size} når prisveksten er trukket fra. ${economy} ` + (a === b ? `Andelen av BNP er omtrent den samme, ${b} prosent.` : `Andelen av BNP gikk fra ${a} til ${b} prosent.`);
+    return `Staten ${verb} ${reduce(now).join(' ')} i ${years[last]}. Det er ${size} når prisveksten er trukket fra. ${economy} ` + (a === b ? `Andelen av BNP er omtrent den samme, ${b} prosent.` : `Andelen av BNP gikk fra ${a} til ${b} prosent.`) + (post.flyttet > y ? ' <span>Penger er flyttet inn i eller ut av posten underveis, så tallene kan ikke sammenlignes direkte. Se merkene i diagrammet.</span>' : '');
   }
 
   function draw() {
@@ -144,7 +144,7 @@
     document.querySelectorAll('.h-list a').forEach(a => {
       const id = a.hash.slice(1), s = P[id].v, i = Math.max(S.from, s.findIndex(n => n !== null));
       if (id === S.post) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      a.querySelector('b').textContent = signed(100 * (s[last] / real(s[i], i) - 1));
+      a.querySelector('b').textContent = signed(100 * (s[last] / real(s[i], i) - 1)) + (P[id].flyttet > years[i] ? '*' : '');
     });
   }
   const press = (group, value) => group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === value)));

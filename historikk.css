@@ -20,6 +20,7 @@
 #h-about{max-width:66ch;margin-top:12px;color:var(--muted);line-height:1.5}
 #h-answer{max-width:46ch;margin-top:20px;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.38;font-weight:620;letter-spacing:-.012em;text-wrap:pretty}
 #h-answer b{font-weight:850;background:var(--mark);color:var(--on-mark);padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#h-answer span{display:block;margin-top:12px;font-size:1.02rem;line-height:1.45;font-weight:500;letter-spacing:0;border-left:4px solid var(--s2);padding-left:12px}
 .h-figure{margin-top:36px;border-top:4px solid var(--rule);padding-top:14px}
 .h-head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 .h-head h3{font-size:1.35rem;font-weight:850}

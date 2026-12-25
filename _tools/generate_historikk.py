@@ -20,7 +20,7 @@ POSTS={
 'foreldrepenger':('Foreldrepenger','Foreldrepenger, engangsstønad og andre ytelser ved fødsel og adopsjon.',[],'folketrygden'),
 'barnetrygd':('Barnetrygd','Barnetrygden lå på rundt 15 milliarder kroner i året fra 2001 til 2018, mens prisene steg.',[],'barnetrygd'),
 'sykehus':('Sykehus','Det staten betaler til de regionale helseforetakene. Tallene starter i 2003, fordi fylkene eide sykehusene fram til 2002.',[(2017,'Sykehusene begynte å få igjen moms, og bevilgningen ble satt ned like mye. Derfor ser veksten lavere ut dette året.')],'sykehus'),
-'kommuner':('Kommuner og fylker','Rammetilskuddet til kommuner og fylker. Skatten de får inn selv, er ikke med.',[(2002,'Staten overtok sykehusene, og fylkene fikk mindre.'),(2010,'Fylkene overtok mange riksveier og fikk penger til det.'),(2011,'Pengene til barnehager ble en del av rammetilskuddet. I 2010 var det rundt 26 milliarder kroner. Mesteparten av hoppet er altså flytting av penger.')],'rammetilskudd'),
+'kommuner':('Kommuner og fylker','Rammetilskuddet til kommuner og fylker. Skatten de får inn selv, er ikke med.',[(2002,'Staten overtok sykehusene, og fylkene fikk mindre.'),(2004,'Kommunene begynte å få igjen moms gjennom en egen ordning. Rammetilskuddet gikk ned samme år.'),(2010,'Fylkene overtok mange riksveier og fikk penger til det.'),(2011,'Pengene til barnehager ble en del av rammetilskuddet. I 2010 var det rundt 26 milliarder kroner. Mesteparten av hoppet er altså flytting av penger.')],'rammetilskudd'),
 'utdanning':('Universiteter og høyskoler','Tilskudd til universiteter og høyskoler. Studielån og stipend er ikke med. Vi har lagt sammen flere poster, fordi inndelingen er endret underveis.',[],'temaer'),
 'forsvar':('Forsvar','Alt under Forsvarsdepartementet. I 2025 var 41 milliarder kroner militær støtte til Ukraina.',[(2015,MVA)],'forsvar'),
 'politi':('Politi','Politiet og Politidirektoratet. PST, domstoler og fengsler er ikke med.',[(2015,MVA)],'justis'),
@@ -43,6 +43,9 @@ POSTS={
 for side in ('ut','inn'):
     for i,s in T[side].items():
         assert i in POSTS and len(s)==len(T['aar']),i
+# Poster der pengene er flyttet inn eller ut, så veksten ikke kan leses rett fram, og siste år det skjedde.
+MOVED={'kommuner':2011,'ufore':2015,'sykehus':2017,'vei':2010,'kultur':2020,'klima':2018,'bistand':2014}
+assert all(y in [b[0] for b in POSTS[i][2]] for i,y in MOVED.items())
 assert sum(len(T[s]) for s in ('ut','inn'))==len(POSTS)
 
 years=T['aar'];first,last=years[0],years[-1]
@@ -59,13 +62,13 @@ def spark(s):
     return f'<svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="{pts}"/></svg>'
 def listing(side):
     order=sorted(T[side],key=lambda i:(i not in ('alt','inntekter'),-T[side][i][-1]))
-    return ''.join(f'<li><a href="#{i}">{spark(T[side][i])}<span>{esc(POSTS[i][0])}</span><b>{pct(growth(T[side][i]))}</b></a></li>\n' for i in order)
+    return ''.join(f'<li><a href="#{i}">{spark(T[side][i])}<span>{esc(POSTS[i][0])}</span><b>{pct(growth(T[side][i]))}{'*' if i in MOVED else ''}</b></a></li>\n' for i in order)
 def options(side):return ''.join(f'<option value="{i}">{esc(POSTS[i][0])}</option>' for i in T[side])
 
 def build():
     from generate_front import shell,base,root
     data={k:v for k,v in T.items() if k not in ('ut','inn','bnpFast')}
-    data['poster']={i:{'side':side,'navn':POSTS[i][0],'om':POSTS[i][1],'brudd':POSTS[i][2],'lenke':POSTS[i][3],'v':s} for side in ('ut','inn') for i,s in T[side].items()}
+    data['poster']={i:{'side':side,'navn':POSTS[i][0],'om':POSTS[i][1],'brudd':POSTS[i][2],'lenke':POSTS[i][3],'flyttet':MOVED.get(i,0),'v':s} for side in ('ut','inn') for i,s in T[side].items()}
     volume=100*(T['bnpFast'][-1]/T['bnpFast'][0]-1)
     gdp=100*(T['bnpLopende'][-1]/T['bnpLopende'][0]*T['kpi'][0]/T['kpi'][-1]-1)
     prices=100*(T['kpi'][-1]/T['kpi'][0]-1)
@@ -76,7 +79,7 @@ def build():
 <p class="h-intro">Fra {first} til {last} steg prisene med {num(prices)} prosent. Reallønnen økte med {num(wages)} prosent, og økonomien (BNP) vokste med {num(gdp)} prosent utover prisveksten. Velg en post og se om den vokste mer eller mindre.</p>
 <div class="h-grid">
 <section class="h-list" aria-labelledby="h-list-title"><h2 id="h-list-title">Alle postene</h2>
-<p>Vekst <span id="h-list-from">fra {first}</span> til {last}, utover prisveksten</p>
+<p>Vekst <span id="h-list-from">fra {first}</span> til {last}, utover prisveksten. * betyr at penger er flyttet inn i eller ut av posten underveis.</p>
 <h3>Utgifter</h3><ul>{listing('ut')}</ul>
 <h3>Inntekter</h3><ul>{listing('inn')}</ul></section>
 <div class="h-main" id="h-app" hidden>
