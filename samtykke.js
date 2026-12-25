@@ -18,8 +18,9 @@
     'kommune_sokt', 'regnskap_lastet_ned', 'detaljer_lastet_ned']);
   const sections = new Map([
     ['', ['/', 'Statsatlas']],
-    ['regnskap', ['/', 'Statsregnskapet 2025']],
-    ['statsregnskapet-2025', ['/', 'Statsregnskapet 2025']],
+    ['regnskap', ['/regnskap.html', 'Statsregnskapet 2025']],
+    ['statsregnskapet-2025', ['/regnskap.html', 'Statsregnskapet 2025']],
+    ['kvittering', ['/kvittering.html', 'Skattekvittering']],
     ['budsjett', ['/lag-ditt-eget-statsbudsjett.html', 'Mitt statsbudsjett']],
     ['lag-ditt-eget-statsbudsjett', ['/lag-ditt-eget-statsbudsjett.html', 'Mitt statsbudsjett']],
     ['kommune', ['/kommune.html', 'Kommuneoppslag']],

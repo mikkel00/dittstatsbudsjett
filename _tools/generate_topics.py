@@ -13,7 +13,7 @@ topics = json.loads((root/'_tools/topics.json').read_text())
 db = json.loads((root/'accounts.json').read_text(),parse_float=Decimal)
 details = json.loads((root/'detail.json').read_text())['posts']
 base='https://dittstatsbudsjett.no'
-template=(root/'index.html').read_text()
+template=(root/'regnskap.html').read_text()
 head=template[template.index('<a class="skip"'):template.index('<main ')]
 head=re.sub('<button type="button" aria-label="Søk i regnskapet".*?</button>','',head)
 head=head.replace('href="/temaer.html"','href="/temaer.html" class="active" aria-current="page"')
@@ -28,7 +28,7 @@ def fmt(ore):
     return money(Decimal(ore)/100,0)+' kr'
 def amt(ps,k='amount'):return sum(int(round((p[k] or 0)*100)) for p in ps)
 def deep(side,route,sim=False):
-    url='/lag-ditt-eget-statsbudsjett.html#budsjett?' if sim else '/#regnskap?'
+    url='/lag-ditt-eget-statsbudsjett.html#budsjett?' if sim else '/regnskap.html#regnskap?'
     return url+esc(urlencode([('side',side)]+[('n',x) for x in route]))
 def link(slug,label):return f'<a href="/{slug}.html">{esc(label)}</a>'
 
@@ -97,7 +97,7 @@ def page(slug,title,desc,heading,body):
 <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>
 <script src="/theme.js"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/tema.css">
-<script defer src="/samtykke.js?v=tema2"></script>{scripts}
+<script defer src="/samtykke.js?v=tema3"></script>{scripts}
 </head>
 <body class="topic-shell">
 {head}<main id="main-content" class="shell topic-main">
@@ -223,7 +223,7 @@ def oil():
 <h2>Er dette alt Norge tjener på olje og gass?</h2>
 <p>Nei. Tallene viser hva staten får inn. Overskuddet til private eiere og lønningene i oljenæringen er ikke med. Beløpene er heller ikke det samme som Oljefondets avkastning, som kommer fra fondets investeringer i utlandet.</p>
 <p>Kilde: <a href="{db['sources']['report']}">Statsrekneskapen 2025</a>.</p>'''
-    guide('oljeinntekter','Hvor mye tjener staten på olje og gass?',body,link('merverdiavgift','Hvor mye får staten i moms?')+'<a href="/">Statsregnskapet 2025</a><a href="/lag-ditt-eget-statsbudsjett.html">Lag ditt eget statsbudsjett</a>'+link('kilder','Se kildene og metoden'))
+    guide('oljeinntekter','Hvor mye tjener staten på olje og gass?',body,link('merverdiavgift','Hvor mye får staten i moms?')+'<a href="/regnskap.html">Statsregnskapet 2025</a><a href="/lag-ditt-eget-statsbudsjett.html">Lag ditt eget statsbudsjett</a>'+link('kilder','Se kildene og metoden'))
 def insurance():
     simple={'Alderspensjon':('Alderspensjon','Utbetalinger til alderspensjonister'),
      'Inntektssikring ved sykdom, arbeidsavklaring og uførhet':('Sykdom og uførhet','Sykepenger, arbeidsavklaringspenger og uføretrygd'),
@@ -249,7 +249,7 @@ for t in topics:single(t)
 oil()
 insurance()
 directory()
-paths=['/','/lag-ditt-eget-statsbudsjett.html','/kommune.html','/kilder.html','/folketrygden.html','/oljeinntekter.html','/temaer.html']+['/'+t['slug']+'.html' for t in topics]
+paths=['/','/kvittering.html','/regnskap.html','/lag-ditt-eget-statsbudsjett.html','/kommune.html','/kilder.html','/folketrygden.html','/oljeinntekter.html','/temaer.html']+['/'+t['slug']+'.html' for t in topics]
 xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for item in paths:ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+item
 ET.indent(xml)
