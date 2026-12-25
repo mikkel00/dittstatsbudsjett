@@ -88,6 +88,55 @@
     ],
     "scope": "Moms er et annet navn på merverdiavgift (mva.). Her ser du statens bokførte inntekter fra avgiften på varer og tjenester i kapittel 5521, post 70.",
     "insight": "Stortinget la opprinnelig til grunn 409,3 milliarder kroner i momsinntekter. Da året var omme, lå inntektene 11,4 milliarder lavere. Sammenligner du med det siste budsjettanslaget på 401,5 milliarder, var forskjellen 3,6 milliarder.",
-    "caveat": "Mange virksomheter gjør opp moms annenhver måned, og noen får penger tilbake. I mai var det bokførte nettobeløpet negativt. Når du sammenligner måneder, bør du ta hensyn til når virksomhetene gjør opp avgiften."
+    "caveat": "Mange virksomheter gjør opp moms annenhver måned, og noen får penger tilbake. I mai var det bokførte nettobeløpet negativt. Når du sammenligner måneder, bør du ta hensyn til når virksomhetene gjør opp avgiften.",
+    "explain": [
+      {
+        "heading": "Hva er moms?",
+        "text": "Moms er en avgift som er lagt inn i prisen på det meste du kjøper. Butikken krever den inn og betaler den videre til staten, etter å ha trukket fra momsen på egne innkjøp. Til slutt er det derfor forbrukeren som betaler."
+      },
+      {
+        "heading": "Hvor høy er momsen?",
+        "text": "Den vanlige satsen er 25 prosent. Mat og alkoholfri drikke har 15 prosent, og blant annet persontransport, overnatting og kinobilletter har 12 prosent. En vare til 100 kroner uten moms koster altså 125 kroner med vanlig sats. Da er 25 av de 125 kronene moms, eller 20 prosent av det du betaler i kassen."
+      }
+    ]
+  },
+  {
+    "slug": "sykepenger-uforetrygd",
+    "title": "Sykepenger og uføretrygd",
+    "question": "Hvor mye gikk til sykepenger og uføretrygd i 2025?",
+    "side": "ut",
+    "path": [
+      "Folketrygden",
+      "Inntektssikring ved sykdom, arbeidsavklaring og uførhet"
+    ],
+    "scope": "Beløpet samler folketrygdens utgifter til sykepenger, arbeidsavklaringspenger (AAP) og uføretrygd, i kapitlene 2650, 2651 og 2655.",
+    "insight": "Kapittelet for uførhet var størst, med 133,4 milliarder kroner. Det tilsvarer 52,0 prosent av beløpet. Sykepengekapittelet utgjorde 71,0 milliarder og arbeidsavklaringspenger 52,2 milliarder.",
+    "caveat": "Sykepengekapittelet omfatter også 3,9 milliarder kroner til blant annet pleie- og omsorgspenger. Sykepenger som arbeidsgiver selv betaler i starten av et sykefravær, er ikke med i folketrygdens utgifter."
+  },
+  {
+    "slug": "rammetilskudd",
+    "title": "Rammetilskudd til kommunene",
+    "question": "Hvor mye brukte staten på kommuner og fylker i 2025?",
+    "side": "ut",
+    "path": [
+      "Kommuner og distrikter",
+      "Kommunesektoren mv."
+    ],
+    "scope": "Utgiftene omfatter rammetilskudd til kommuner og fylkeskommuner, tilskudd til ressurskrevende tjenester og noen mindre poster, blant annet støtte til politiske partier.",
+    "insight": "Rammetilskuddet til kommunene var 198,6 milliarder kroner, og fylkeskommunene fikk 54,1 milliarder. Til sammen utgjorde dette 94,7 prosent av beløpet. Størst var innbyggertilskuddet til kommunene, på 193,2 milliarder.",
+    "caveat": "Nei. Kommunene har også egne skatteinntekter, og staten gir tilskudd til bestemte formål i andre kapitler. Beløpet her viser derfor ikke kommunenes samlede inntekter."
+  },
+  {
+    "slug": "barnetrygd",
+    "title": "Barnetrygd, barnevern og familie",
+    "question": "Hvor mye brukte staten på barnetrygd og familie i 2025?",
+    "side": "ut",
+    "path": [
+      "Andre statsutgifter",
+      "Barn og familie"
+    ],
+    "scope": "Området omfatter blant annet barnetrygd, statlig barnevern, familievern og kontantstøtte. Tilskudd til Den norske kirke og andre tros- og livssynssamfunn er også med.",
+    "insight": "Barnetrygden kostet 28,7 milliarder kroner og sto for 59,3 prosent av beløpet. Den statlige forvaltningen av barnevernet utgjorde 9,8 milliarder, mens kontantstøtten var på 0,8 milliarder.",
+    "caveat": "Nei. Foreldrepenger betales av folketrygden og føres i et eget område sammen med bidragsforskott. Kommunenes egne utgifter til barnevern og barnehager er heller ikke med."
   }
 ]

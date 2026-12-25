@@ -33,6 +33,9 @@
     ['alderspensjon', ['/alderspensjon.html', 'Alderspensjon']],
     ['justis', ['/justis.html', 'Politi og justis']],
     ['merverdiavgift', ['/merverdiavgift.html', 'Merverdiavgift']],
+    ['sykepenger-uforetrygd', ['/sykepenger-uforetrygd.html', 'Sykepenger og uføretrygd']],
+    ['rammetilskudd', ['/rammetilskudd.html', 'Rammetilskudd']],
+    ['barnetrygd', ['/barnetrygd.html', 'Barnetrygd og familie']],
     ['temaer', ['/temaer.html', 'Temaer i statsregnskapet']],
     ['personvern', ['/personvern.html', 'Personvern']]
   ]);

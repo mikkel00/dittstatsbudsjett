@@ -587,14 +587,14 @@
     reading=st.vis==='avtaler'&&related.length>0;
     if(edit)lastBudget=route();else lastReg=route();
     budgetNav.href=menuUrl('budsjett',lastBudget);firstNav.href=menuUrl('regnskap',lastReg);
-    id('heading').innerHTML=edit?'Mitt statsbudsjett':'Statsregnskapet <span>2025</span>';
+    id('heading').innerHTML=edit?'Lag ditt eget statsbudsjett':'Statsregnskapet <span>2025</span>';
     const topicTitle=!edit&&!st.topic&&st.scope==='ordinary'&&st.path.length===1&&st.path[0]===entryGroup;
-    if(topicTitle)id('heading').textContent=st.path[0]+' i 2025';
+    if(topicTitle)id('heading').textContent=st.side==='ut'?'Folketrygden i 2025':'Hvor mye tjener staten på olje og gass?';
     document.title=initialSection&&(!entryGroup||topicTitle)
       ?entryTitle:id('heading').textContent+' · Statsatlas';
     $('.hero-badge').innerHTML='<span></span> '+(edit?'Simulator · Regnskap 2025':'Endelig regnskap');
     $('.hero p').textContent=edit?'Start med det staten faktisk brukte og fikk inn i 2025. Se hvordan valgene dine påvirker balansen.':'Hvor kommer statens penger fra, og hva går de til?';
-    if(topicTitle) $('.hero p').textContent=st.side==='ut'?'Se hvordan 703,4 milliarder kroner ble fordelt på ytelser.':'Se hvor statens 692,7 milliarder kroner i olje- og gassinntekter kom fra.';
+    if(topicTitle) $('.hero p').textContent=st.side==='ut'?'Se hvordan 703,4 milliarder kroner ble fordelt på ytelser.':'Staten satt igjen med 664,0 milliarder kroner fra olje og gass i 2025. Se hva som kom fra skatt, statens egne felt og Equinor.';
     id('launch').innerHTML=edit?'Tilbake til regnskapet <span>→</span>':'Lag ditt eget statsbudsjett <span>→</span>';
     id('launch').href=edit?menuUrl('regnskap',route({page:'regnskap'})):destinations.budsjett;
     id('explore-title').textContent=edit?'Fordel pengene':'Utforsk regnskapet';

@@ -39,18 +39,32 @@ for post in db['posts']:
 totals={s:sum(amt(g) for g in groups[s].values()) for s in sides}
 extra={
  'sykehus': ('https://www.regjeringen.no/no/tema/helse-og-omsorg/sykehus/innsikt/statleg-finansiering-av-dei-regionale-helseforetaka/id227797/','Slik finansieres helseforetakene'),
- 'merverdiavgift':('https://www.skatteetaten.no/bedrift-og-organisasjon/avgifter/mva/mva-melding/','Skatteetaten om mva-meldingen')}
-labels={'sykehus':'Sykehus','merverdiavgift':'Moms og merverdiavgift'}
-kicker={'forsvar':'Slik fordeles forsvarsutgiftene','sykehus':'Hvordan finansieres sykehusene?','samferdsel':'Veivedlikehold eller investeringer?','bistand':'Hvor mye gikk til Ukraina og naboland?','alderspensjon':'Hva består alderspensjonen av?','justis':'Hvor mye gikk til politiet?','merverdiavgift':'Hva ble bokført i moms?'}
-more={'forsvar':'Er militær støtte til Ukraina inkludert?','sykehus':'Kan jeg se hva hvert sykehus fikk?','samferdsel':'Hvor finner jeg Nye Veier?','bistand':'Ble hele beløpet sendt til utlandet?','alderspensjon':'Hva får en enkelt pensjonist?','justis':'Er PST med i politiets utgifter?','merverdiavgift':'Hvorfor er noen måneder negative?'}
-titles={'forsvar':'Forsvarsutgifter 2025 – utstyr, drift og Ukraina','sykehus':'Sykehus og spesialisthelsetjenester i 2025','samferdsel':'Samferdsel 2025 – statens utgifter til vei og bane','bistand':'Norsk bistand i 2025 – postene i statsregnskapet','alderspensjon':'Alderspensjon i 2025 – folketrygdens utgifter','justis':'Politi og justis i 2025 – statens utgifter','merverdiavgift':'Moms i 2025 – inntekter fra merverdiavgift'}
+ 'merverdiavgift':('https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/avgiftssatser-2027/id3173439/','Avgiftssatser i 2026 og 2027')}
+labels={'sykehus':'Sykehus','merverdiavgift':'Moms og merverdiavgift',
+'rammetilskudd':'Rammetilskudd',
+'barnetrygd':'Barnetrygd og familie'}
+kicker={'forsvar':'Slik fordeles forsvarsutgiftene','sykehus':'Hvordan finansieres sykehusene?','samferdsel':'Veivedlikehold eller investeringer?','bistand':'Hvor mye gikk til Ukraina og naboland?','alderspensjon':'Hva består alderspensjonen av?','justis':'Hvor mye gikk til politiet?','merverdiavgift':'Hva ble bokført i moms?',
+'sykepenger-uforetrygd':'Hva kostet uføretrygd, sykepenger og AAP?',
+'rammetilskudd':'Hvor mye gikk til kommunene?',
+'barnetrygd':'Hvor mye kostet barnetrygden?'}
+more={'forsvar':'Er militær støtte til Ukraina inkludert?','sykehus':'Kan jeg se hva hvert sykehus fikk?','samferdsel':'Hvor finner jeg Nye Veier?','bistand':'Ble hele beløpet sendt til utlandet?','alderspensjon':'Hva får en enkelt pensjonist?','justis':'Er PST med i politiets utgifter?','merverdiavgift':'Hvorfor er noen måneder negative?',
+'sykepenger-uforetrygd':'Er all sykelønn med i tallet?',
+'rammetilskudd':'Er dette alt kommunene får inn?',
+'barnetrygd':'Er foreldrepenger med?'}
+titles={'forsvar':'Forsvarsutgifter 2025 – utstyr, drift og Ukraina','sykehus':'Sykehus og spesialisthelsetjenester i 2025','samferdsel':'Samferdsel 2025 – statens utgifter til vei og bane','bistand':'Norsk bistand i 2025 – postene i statsregnskapet','alderspensjon':'Alderspensjon i 2025 – folketrygdens utgifter','justis':'Politi og justis i 2025 – statens utgifter','merverdiavgift':'Hvor mye får staten i moms? Tall for 2025',
+'sykepenger-uforetrygd':'Sykepenger og uføretrygd – hva kostet det i 2025?',
+'rammetilskudd':'Rammetilskudd til kommuner og fylker i 2025',
+'barnetrygd':'Barnetrygd og barnevern i 2025 – statens utgifter'}
 facts={'forsvar':'Staten brukte {} på militært forsvar i 2025. Se fordelingen mellom drift, utstyrskjøp og militær støtte til Ukraina.',
 'sykehus':'Staten brukte {} på spesialisthelsetjenester i 2025. Se hva helseregionene fikk og hvordan finansieringen var fordelt.',
 'samferdsel':'Innenlands transport kostet staten {} i 2025. Sammenlign riksveier, jernbane, investeringer og vedlikehold.',
 'bistand':'Staten bokførte {} under internasjonal bistand i 2025. Se hvor mye som gikk til Ukraina, humanitær hjelp og tiltak i Norge.',
 'alderspensjon':'Folketrygden betalte ut {} i alderspensjon i 2025. Se fordelingen på grunnpensjon, tilleggspensjon og andre ytelser.',
 'justis':'Justissektoren sto for {} i 2025. Se hvor mye som gikk til blant annet politiet, domstolene og kriminalomsorgen.',
-'merverdiavgift':'Staten fikk inn {} i merverdiavgift i 2025. Sammenlign momsinntektene med budsjettet og se måned for måned.'}
+'merverdiavgift':'Staten fikk inn {} i merverdiavgift i 2025. Se hva moms er, hvor høye satsene er og hva staten fikk inn måned for måned.',
+'sykepenger-uforetrygd':'Folketrygden brukte {} på sykepenger, AAP og uføretrygd i 2025. Se hva hver ytelse kostet og utviklingen måned for måned.',
+'rammetilskudd':'Staten brukte {} på kommunesektoren i 2025. Se rammetilskuddet til kommuner og fylkeskommuner og hva pengene består av.',
+'barnetrygd':'Staten brukte {} på barn og familie i 2025. Se hvor mye som gikk til barnetrygd, barnevern, kontantstøtte og familievern.'}
 def page(slug,title,desc,heading,body):
     url=f'{base}/{slug}.html'
     data={'@context':'https://schema.org','@type':'WebPage','url':url,'name':heading,'description':desc,'inLanguage':'nb-NO',
@@ -83,7 +97,7 @@ def page(slug,title,desc,heading,body):
 <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>
 <script src="/theme.js"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/tema.css">
-<script defer src="/samtykke.js?v=tema1"></script>{scripts}
+<script defer src="/samtykke.js?v=tema2"></script>{scripts}
 </head>
 <body class="topic-shell">
 {head}<main id="main-content" class="shell topic-main">
@@ -119,6 +133,9 @@ def source(slug):
 def topic_links(skip=''):
     return ''.join(link(t['slug'],labels.get(t['slug'],t['title'])) for t in topics if t['slug']!=skip)+link('folketrygden','Folketrygden')+link('oljeinntekter','Oljeinntekter')
 def bars(v,maxv):return f'<span class="track" aria-hidden="true"><i style="width:{100*v/maxv:.4f}%"></i></span>'
+def explain(t):
+    if 'explain' not in t:return ''
+    return '<div class="topic-grid">'+''.join(f'<section class="topic-section"><h2>{esc(x["heading"])}</h2><p>{esc(x["text"])}</p></section>' for x in t['explain'])+'</div>'
 def single(t):
     slug,s,path=t['slug'],t['side'],t['path']
     ps=groups[s][tuple(path)]
@@ -150,7 +167,7 @@ def single(t):
 <p>{desc_diff}</p><h2 class="explain">{more[slug]}</h2><p>{esc(t["caveat"])}</p></aside>'''
     main+=f'''<div class="topic-grid"><section class="topic-section">
 <h2>{kicker[slug]}</h2><p>{esc(t["insight"])}</p>
-<div class="topic-rows">{rows}</div><a class="more" href="{link1}">{action} →</a></section>{compare}</div>
+<div class="topic-rows">{rows}</div><a class="more" href="{link1}">{action} →</a></section>{compare}</div>{explain(t)}
 <section class="topic-related"><h2>Utforsk flere temaer</h2><nav class="topic-links" aria-label="Flere temaer">{topic_links(slug)}<a href="/temaer.html">Alle temaer →</a></nav></section>{source(slug)}'''
     page(slug,titles[slug],desc,t['question'],main)
 
@@ -180,7 +197,57 @@ def directory():
         main+='</div></section>'
     main+='</div>'+source('temaer')
     page('temaer','Hva bruker staten penger på? Statsregnskapet 2025',f'Søk i {total} temaer og se hvor pengene kommer fra og hva staten bruker dem på. Utforsk forsvar, sykehus, pensjon, moms og mer i statsregnskapet for 2025.',heading,main)
+def rows(items):
+    """Rows of (label, note, øre, href), scaled to the largest amount."""
+    big=max(x[2] for x in items)
+    return '<div class="topic-rows">'+''.join(f'<a class="topic-row" href="{h}"><strong>{esc(a)}</strong><span class="sum">{fmt(v)} ↗</span><small>{esc(n)}</small>{bars(v,big)}</a>\n' for a,n,v,h in items)+'</div>'
+def guide(slug,heading,body,links):
+    """Replace the static text below the explorer, so it stays in step with the accounts."""
+    f=root/(slug+'.html')
+    text=f.read_text()
+    new=f'<section class="sa-guide" id="reading-guide"><h2>{heading}</h2>\n{body}<nav aria-label="Utforsk mer">{links}</nav></section>'
+    text,n=re.subn(r'<section class="sa-guide" id="reading-guide">.*?</section>',lambda m:new,text,flags=re.S)
+    assert n==1
+    f.write_text(text)
+def oil():
+    g=groups['inn']
+    tax,sdfi,eq=[amt(g['Olje og gass',x]) for x in ('Petroleumsskatt og sokkelavgifter','Statens direkte eierandeler (SDØE)','Utbytte fra Equinor')]
+    cost=amt(groups['ut']['Andre statsutgifter','Investeringer i petroleum (SDØE)'])
+    gross=tax+sdfi+eq
+    net=gross-cost
+    r=lambda x:deep('inn',['Olje og gass',x])
+    body=f'''<p>Staten satt igjen med {bn(net)} milliarder kroner fra olje og gass i 2025. Det er rundt {bn(Decimal(net)/365)} milliarder kroner hver dag. Inntektene var {bn(gross)} milliarder, og {bn(cost)} milliarder gikk til statens egne investeringer på sokkelen.</p>
+{rows([('Skatt og avgifter fra oljeselskapene','Petroleumsskatt, CO₂-avgift og arealavgift',tax,r('Petroleumsskatt og sokkelavgifter')),('Statens egne andeler i olje- og gassfelt','Statens direkte økonomiske engasjement (SDØE)',sdfi,r('Statens direkte eierandeler (SDØE)')),('Utbytte fra Equinor','Statens andel av overskuddet selskapet deler ut',eq,r('Utbytte fra Equinor'))])}
+<h2>Hvor blir det av oljepengene?</h2>
+<p>Hele nettobeløpet går først inn i Oljefondet, som egentlig heter Statens pensjonsfond utland. Så henter staten penger ut igjen for å dekke underskuddet i statsbudsjettet. I 2025 ble 480,2 milliarder kroner hentet fra fondet. Det var altså 183,8 milliarder mindre enn det som ble satt inn.</p>
+<h2>Er dette alt Norge tjener på olje og gass?</h2>
+<p>Nei. Tallene viser hva staten får inn. Overskuddet til private eiere og lønningene i oljenæringen er ikke med. Beløpene er heller ikke det samme som Oljefondets avkastning, som kommer fra fondets investeringer i utlandet.</p>
+<p>Kilde: <a href="{db['sources']['report']}">Statsrekneskapen 2025</a>.</p>'''
+    guide('oljeinntekter','Hvor mye tjener staten på olje og gass?',body,link('merverdiavgift','Hvor mye får staten i moms?')+'<a href="/">Statsregnskapet 2025</a><a href="/lag-ditt-eget-statsbudsjett.html">Lag ditt eget statsbudsjett</a>'+link('kilder','Se kildene og metoden'))
+def insurance():
+    simple={'Alderspensjon':('Alderspensjon','Utbetalinger til alderspensjonister'),
+     'Inntektssikring ved sykdom, arbeidsavklaring og uførhet':('Sykdom og uførhet','Sykepenger, arbeidsavklaringspenger og uføretrygd'),
+     'Refusjon av helsetjenester':('Helsetjenester','Blant annet legehjelp og medisiner på blå resept'),
+     'Foreldrepenger og bidragsforskott':('Foreldrepenger','Medregnet bidragsforskott'),
+     'Arbeidsledighet og lønnsgaranti':('Dagpenger','Medregnet lønnsgaranti når arbeidsgiver går konkurs'),
+     'Kompensasjon for merutgifter for nedsatt funksjonsevne mv.':('Hjelpemidler og stønader','Kompensasjon ved nedsatt funksjonsevne'),
+     'Forsørgertap mv.':('Etterlatte','Forsørgertap mv.'),'Enslige forsørgere':('Enslige forsørgere','Stønader til enslig mor eller far')}
+    parts={k[1]:amt(v) for k,v in groups['ut'].items() if k[0]=='Folketrygden'}
+    assert set(parts)==set(simple)
+    total=sum(parts.values())
+    order=sorted(parts,key=lambda k:-parts[k])
+    share=lambda k:money(Decimal(100*parts[k])/total,0)
+    sick='Inntektssikring ved sykdom, arbeidsavklaring og uførhet'
+    body=f'''<p>Folketrygden kostet {bn(total)} milliarder kroner i 2025. Det var {money(Decimal(100*total)/totals['ut'],0)} av hver 100 kroner staten brukte, før fondsoverføringer og lån. Av hver 100 kroner i folketrygden gikk {share('Alderspensjon')} til alderspensjon og {share(sick)} til sykdom og uførhet.</p>
+{rows([(*simple[k],parts[k],deep('ut',['Folketrygden',k])) for k in order])}
+<h2>Hva er folketrygden?</h2>
+<p>Folketrygden er den felles forsikringen i Norge. Den gir deg penger å leve av når du blir gammel, syk, arbeidsledig eller får barn, og den dekker en del av utgiftene til lege og medisiner. NAV og Helfo betaler ut pengene.</p>
+<h2>Hvem betaler?</h2>
+<p>Arbeidsgiveravgiften ga staten {bn(amt(groups['inn']['Trygde- og arbeidsgiveravgift','Arbeidsgiveravgift']))} milliarder kroner i 2025, og trygdeavgiften, som trekkes av blant annet lønn og pensjon, ga {bn(amt(groups['inn']['Trygde- og arbeidsgiveravgift','Trygdeavgift']))} milliarder. Til sammen dekker de to avgiftene ikke hele regningen. Resten kommer fra statens andre inntekter.</p>'''
+    guide('folketrygden','Hva går pengene i folketrygden til?',body,link('alderspensjon','Mer om alderspensjon')+link('sykepenger-uforetrygd','Mer om sykepenger og uføretrygd')+'<a href="/lag-ditt-eget-statsbudsjett.html">Lag ditt eget statsbudsjett</a>'+link('kilder','Se kildene og metoden'))
 for t in topics:single(t)
+oil()
+insurance()
 directory()
 paths=['/','/lag-ditt-eget-statsbudsjett.html','/kommune.html','/kilder.html','/folketrygden.html','/oljeinntekter.html','/temaer.html']+['/'+t['slug']+'.html' for t in topics]
 xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
