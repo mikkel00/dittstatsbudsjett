@@ -249,7 +249,7 @@ for t in topics:single(t)
 oil()
 insurance()
 directory()
-paths=['/','/kvittering.html','/regnskap.html','/lag-ditt-eget-statsbudsjett.html','/kommune.html','/kilder.html','/folketrygden.html','/oljeinntekter.html','/temaer.html']+['/'+t['slug']+'.html' for t in topics]
+paths=['/','/kvittering.html','/regnskap.html','/historikk.html','/lag-ditt-eget-statsbudsjett.html','/kommune.html','/kilder.html','/folketrygden.html','/oljeinntekter.html','/temaer.html']+['/'+t['slug']+'.html' for t in topics]
 xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for item in paths:ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+item
 ET.indent(xml)

@@ -139,5 +139,8 @@ receipt=f'''<main id="main-content" class="r-page" tabindex="-1"><div class="she
 (root/'kvittering.html').write_text(shell('/kvittering.html',title,desc,
  {'@context':'https://schema.org','@type':'WebPage','url':base+'/kvittering.html','name':'Hvor går skatten din?','description':desc,'inLanguage':'nb-NO','isPartOf':{'@type':'WebSite','url':base+'/','name':'Statsatlas'},'citation':db['sources']['report']},
  '<script defer src="/kvittering.js"></script>',receipt))
+if __name__=='__main__':
+    import generate_historikk
+    generate_historikk.build()
 import meny
 meny.run()
