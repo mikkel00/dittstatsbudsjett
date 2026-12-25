@@ -1,0 +1,111 @@
+/* Regnskapet og «Lag budsjett»: bred arbeidsflate med tall, sirkler og fast forklaring.
+   Lastes etter felles.css, bare på sidene som bruker app.js. */
+/* Topp: tittel og hovedtall side om side */
+#accounts-page{padding-top:clamp(18px,2vw,30px)}
+.hero{display:block;min-height:0!important;margin:0;padding:0;background:none!important;border:0!important;color:var(--ink);overflow:visible}
+.hero-copy,.planning .hero-copy{padding:0;max-width:none}
+.hero h1{margin:0;font-size:clamp(2rem,3.3vw,3.4rem);line-height:1;font-weight:850;letter-spacing:-.035em;color:var(--ink)}
+.hero h1 span{color:inherit}
+.hero p{margin:10px 0 0;max-width:52ch;font-size:1.05rem;line-height:1.45;color:var(--muted)}
+#launch,.hero::before,.hero::after{display:none!important}
+.kpis{gap:0;margin:20px 0 0;border:2px solid var(--rule)}
+.kpis .kpi,.kpis .kpi:nth-child(2).is-active{border:0;border-radius:0;background:var(--card);box-shadow:none}
+.kpis .kpi+.kpi{border-left:2px solid var(--rule)}
+.kpis .kpi:has(button.kpi-inner:hover){background:var(--tint);box-shadow:none}
+.kpis .kpi.is-active,.kpis .kpi:nth-child(2).is-active{background:var(--mark);color:var(--on-mark)}
+.kpi.is-active :is(.kpi-label,.kpi-value,.k-unit,.k-change,.info-dot){color:inherit!important}
+.kpi-inner{display:flex!important;flex-direction:column;justify-content:space-between;gap:6px;padding:12px 16px;color:inherit}
+.kpi-inner .kpi-label{font-weight:700;margin-right:24px}
+.kpi-value{font-size:clamp(1.5rem,2.3vw,2.35rem);font-weight:850;letter-spacing:-.03em;line-height:1}
+.kpi>.info-dot,.kpis .kpi:last-child .info-dot,.planning .kpi:last-child .info-dot{top:7px;right:7px;bottom:auto}
+/* Verktøylinje */
+.workspace-tools h2{white-space:nowrap;font-weight:850;letter-spacing:-.03em}
+#view-tools .chip,#view-tools .toggle{width:auto;height:42px;gap:7px}
+.unit button{white-space:nowrap}
+#tools .note{margin:0;font-size:.95rem}
+/* Stien */
+#route,.planning #route{border:0;border-top:2px solid var(--rule);border-bottom:1px solid var(--line);padding:5px 0}
+.step[aria-current],.steps .step[aria-current]{background:var(--mark);color:var(--on-mark)}
+.steps .step[aria-current] :is(.step-name strong,.step-name span,.step-code){color:var(--on-mark)!important}
+.step:hover{background:var(--tint)}
+.chip.back{width:42px;padding:0}
+#controls{background:#10201b;color:#fff;border:0}
+#controls .chip{min-height:38px;border-color:#fff;background:none;color:#fff}
+#controls .chip:not(:disabled):hover{background:var(--mark);color:var(--on-mark)}
+[data-theme=dark] #controls{background:var(--tint)}
+.balance-diff{color:var(--mark)}
+/* Paneler og rader */
+.branch.focus,.step[aria-current]{animation:none!important}
+.branch,.many .previous,#flow .corner{padding:18px 0 0}
+.inline h3,.up-title{font-weight:800;letter-spacing:-.025em;hyphens:auto}
+.branch-value{font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+.kicker{font-size:.85rem;font-weight:600;color:var(--muted)}
+.many .previous :is(.inline h3,.up-title){font-size:1.25rem}
+.many .previous .branch-value{font-size:1.4rem}
+.focus :is(.inline h3){font-size:clamp(1.4rem,2vw,2.1rem)}
+.share-note{font-size:.95rem}
+.focus .entries{max-height:none;overflow:visible}
+.item{padding:0 4px 0 8px}
+.item.chosen,[data-theme=dark] .item.chosen{background:var(--mark);color:var(--on-mark);box-shadow:none}
+.item.chosen :is(.item-name,.pick-value,.share,.chev,.info-dot,.small-diff){color:var(--on-mark)!important}
+.item:not(:has(.pick:disabled)):not(.chosen):hover{background:var(--tint)}
+.mark{width:12px;height:12px;border-radius:0}
+.pick{font-weight:600}.pick-value{font-weight:750}
+.pick:after{height:4px;bottom:0;opacity:1}
+.list-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}
+.list-tools .find{margin:0;font-size:.97rem}
+.list-tools select{padding:6px 10px;font-size:.95rem;font-weight:700;cursor:pointer}
+.list-head,.list-head strong{font-size:.95rem}
+.info-dot[aria-pressed=true]{background:var(--fill)!important;color:var(--on-fill)!important}
+@container (min-width:540px){
+  .regular .pick,.focus .pick{grid-template-columns:12px minmax(0,1.25fr) minmax(80px,1fr) minmax(104px,auto) 10px;gap:14px}
+  .focus .pick>*{grid-row:1}.focus .pick .pick-value,.focus .pick .missing{grid-column:4}.focus .pick .chev{grid-column:5}
+  .focus .pick:after{position:static;grid-row:1;grid-column:3;width:100%;height:14px;background:linear-gradient(var(--hue),var(--hue)) 0/var(--fraction,0) 100% no-repeat var(--tint)}
+}
+.planning .focus .pick{grid-template-columns:12px minmax(0,1fr) auto 10px}
+.planning .focus .pick .pick-value{grid-column:3}.planning .focus .pick .chev{grid-column:4}
+#ground .xr-frame{padding:16px 0}
+.adjust{border:0;padding:12px 14px 8px}
+.slider input::-webkit-slider-thumb{border-radius:0;width:14px;height:24px;margin-top:-9px;box-shadow:none}
+.slider input::-moz-range-thumb{border-radius:0;width:11px;height:22px}
+.slider.changed input::-webkit-slider-thumb{background:var(--mark);border-color:var(--rule)}
+.slider.changed input::-moz-range-thumb{background:var(--mark);border-color:var(--rule)}
+@container (max-width:539px){.listing .pick,.focus .listing .pick,.planning .focus .pick{grid-template-columns:12px minmax(0,1fr) auto 8px;gap:8px}}
+/* Forklaring */
+.forklaring{display:none}
+@media(min-width:1181px){
+  body:has(#accounts-page:not([hidden])) .shell{width:calc(100% - 56px);max-width:1880px}
+  #accounts-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(620px,1.15fr);gap:0 40px;align-items:end}
+  #accounts-page[hidden]{display:none}
+  .kpis{margin:0}.analysis-section{grid-column:1/-1;margin-top:26px}
+  #flow,#flow.many{grid-template-columns:minmax(0,27fr) minmax(0,50fr) minmax(310px,23fr);gap:clamp(20px,2vw,40px)}
+  #flow.root{grid-template-columns:minmax(0,27fr) minmax(0,50fr) minmax(310px,23fr)}
+  #flow.only{grid-template-columns:minmax(0,1fr) minmax(310px,23%)}
+  #flow .corner{display:none}
+  .post-summary,.focus>.explain{display:none}
+  .forklaring{display:block;position:sticky;top:91px;max-height:calc(100vh - 105px);overflow:auto;padding:18px 0 14px;scrollbar-width:thin}
+  .planning .forklaring{top:150px;max-height:calc(100vh - 165px)}
+  .forklaring-type{font-size:.85rem;font-weight:600;color:var(--muted)}
+  .forklaring h3{margin:4px 0 0;font-size:1.4rem;line-height:1.12;font-weight:800;hyphens:auto}
+  .forklaring .info-copy{font-size:1.06rem;line-height:1.55;margin:12px 0 0}
+  .info-each{margin:12px 0 0;font-weight:650}
+  .forklaring .info-breakdown h3{font-size:1rem;margin:18px 0 4px}
+  .forklaring .knapp,.forklaring .chip{margin-top:18px}
+}
+@media(min-width:1720px){
+  #flow.many{grid-template-columns:minmax(0,14fr) minmax(0,23fr) minmax(0,42fr) minmax(330px,21fr)}
+  #flow .corner{display:block}
+}
+@media(max-width:1180px){#view-tools .toggle span:not([data-icon]){display:none}#view-tools .toggle{width:42px;padding:0}}
+@media(max-width:720px){
+  .kpi-inner{padding:9px 8px;min-height:96px}.kpi-inner .kpi-label,.kpi:last-child .kpi-label{margin-right:0;font-size:11.5px;overflow-wrap:normal}
+  .kpi>.info-dot,.kpis .kpi:last-child .info-dot,.planning .kpi:last-child .info-dot{top:auto;bottom:3px;right:2px}
+  .workspace-tools{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+  .workspace-tools>div:first-child{flex:1 0 100%}.workspace-tools h2{font-size:1.5rem}
+  .workspace-actions .scope{flex:1;min-width:0}.workspace-actions .scope select{max-width:none}
+  #view-tools{flex:1 0 100%;flex-wrap:wrap;gap:8px}
+  #view-tools .chip{height:42px;font-size:.92rem;padding:6px 12px}#view-tools .toggle{width:42px;padding:0}#view-tools .switch-app{flex:1;white-space:nowrap}
+  .unit{flex:1 0 100%}.unit button{flex:1;justify-content:center}
+}
+#flow .corner .listing .item .pick{grid-template-columns:12px minmax(0,1fr);gap:8px}
+@media(max-width:365px){.kpi-inner .kpi-label,.kpi:last-child .kpi-label{font-size:10.5px;letter-spacing:-.03em}.kpi-inner{padding-inline:6px}.trail-all{display:none!important}}

@@ -7,10 +7,11 @@
   const byOres = (rows,field='amount') => rows.reduce((total,r)=>total+Math.round((r[field]||0)*100),0)/100;
   const sig = x=>Math.abs(x)<0.0005&&x!==0?(x<0?'−':'')+'< 0,001 %':new Intl.NumberFormat('nb-NO',{minimumFractionDigits:1,maximumFractionDigits:Math.abs(x)<.1?3:1}).format(x)+' %';
   const fmt = (v)=>money.format(v/1e9);
+  // The six main groups keep the same colour here and on the front page.
   const inks = {
-    'Olje og gass':'#266d51','Trygde- og arbeidsgiveravgift':'#67a587','Skatt på inntekt og formue':'#e8ae65','Merverdiavgift':'#708cae','Andre inntekter':'#9783b0','Andre skatter og avgifter':'#b1bc70',
-    'Folketrygden':'#266d51','Helse og omsorg':'#67a587','Forsvar, justis og utenriks':'#e8ae65','Kommuner og distrikter':'#708cae','Utdanning, kultur og samferdsel':'#9783b0','Andre statsutgifter':'#b1bc70',
-    'Overføringer til og fra Oljefondet':'#518f97','Lån og andre finanstransaksjoner':'#ae766a'
+    'Folketrygden':1,'Forsvar, justis og utenriks':2,'Kommuner og distrikter':3,'Helse og omsorg':4,'Utdanning, kultur og samferdsel':5,'Andre statsutgifter':6,
+    'Olje og gass':1,'Skatt på inntekt og formue':2,'Trygde- og arbeidsgiveravgift':3,'Andre skatter og avgifter':4,'Merverdiavgift':5,'Andre inntekter':6,
+    'Overføringer til og fra Oljefondet':7,'Lån og andre finanstransaksjoner':10
   };
   const scopes = {ordinary:'Før overføringer til og fra Oljefondet og før lån',fund:'Med overføringer til og fra Oljefondet, før lån',all:'Med Oljefondet og alle finanstransaksjoner'};
   const fields = ['group','sub','ch','post'];
@@ -44,14 +45,19 @@
   const cash=c=>Math.abs(c)<1000&&c?full(c):atlas.short(c/100);
   const full=c=>exact.format(c/100)+' kr';
   const signed=c=>(c>0?'+':'')+cash(c);
-  const palette=['#27775d','#81b491','#dfa25c','#7998b9','#9d87b4','#b6bf70','#518f97','#bf7d70','#609478','#4e668c'];
-  const color=(n,i)=>inks[n.title]||palette[i%palette.length];
+  const palette=[1,2,3,4,5,7,8,9,10,6];
+  const color=(n,i)=>`var(--s${inks[n.title]||palette[i%palette.length]})`;
   let L,db,detail,sources,active,edit=false,chain,current,related,reading,lastReg,lastBudget,asTable=false;
+  let perHead=false,sorting='size',explain=null;
+  // Statistisk sentralbyrå, folketallet ved utgangen av 3. kvartal 2025.
+  const people=5618354;
   let watchers=[],totals={},totalsBase={},scrollOnNavigate=false;
   const observe=f=>{watchers.push(f);f()};
   const val=n=>edit?L.sum(n,true):n.base;
   const dynamic=(cls,get,tag='span')=>{const t=el(tag,cls);observe(()=>{t.textContent=get()});return t};
-  const amount=(n,cls='')=>{const t=dynamic(cls,()=>cash(val(n)));observe(()=>t.title=full(val(n)));return t};
+  const each=c=>{const v=c/100/people;return new Intl.NumberFormat('nb-NO',{maximumFractionDigits:Math.abs(v)<10?2:0}).format(v)+' kr'};
+  const shown=c=>perHead&&!edit?each(c):cash(c);
+  const amount=(n,cls='')=>{const t=dynamic(cls,()=>shown(val(n)));observe(()=>t.title=full(val(n)));return t};
   const percent=(child,parent)=>val(parent)?sig(100*val(child)/val(parent)):'–';
   function calculate(){
     for(const side of ['inn','ut'])totals[side]=L.annual(side,active.scope,edit);
@@ -125,25 +131,47 @@
       box.append(c);
     }
   }
-  function info(n){
-    return atlas.dot(n.name,()=>{
-      let obj;
-      const d=n.path.length;
-      if(d<=4){
-        obj=atlas.account(n.p,d,unique(n));
-        if(active.topic){
-          delete obj.original;delete obj.more;
-          obj.examples=n.children.slice(0,4).map(k=>[k.name,k.base/100]);obj.exampleTitle='I utvalget';
-          obj.note='Viser bare '+L.topics[active.topic].name+' innenfor dette nivået. Teksten forklarer hele '+['utgiftssiden','hovedgruppen','undergruppen','kapitlet','posten'][d]+'.';
-        }
-      }else if(['q','m'].includes(n.kind)){
-        obj={caption:n.tag+' · 2025',title:n.title+' 2025',context:chain.find(c=>c.kind==='art')?.name,copy:n.missing?'DFØ har ingen bokførte beløp for denne perioden.':'Summen av posteringer i perioden. Tidspunktet for bokføring kan avvike fra når en tjeneste ble utført. Negative beløp kan blant annet skyldes korrigeringer.',examples:n.children?.filter(x=>!x.missing).map(x=>[x.title,x.base/100]),exampleTitle:'Bokført per måned',sources:[atlas.dfoSource()]};
-      }else obj=atlas.book(n.kind,n.code,n.title,n.base/100,n.parent.name,n.p.ch+n.p.post);
-      obj.amount=n.missing?null:n.base/100;
-      if(edit&&n.base!==val(n))obj.note='I ditt budsjett er beløpet '+full(val(n))+'. '+(obj.note||'');
-      return obj;
-    });
+  function describe(n){
+    let obj;
+    const d=n.path.length;
+    if(d<=4){
+      obj=atlas.account(n.p,d,unique(n));
+      if(active.topic){
+        delete obj.original;delete obj.more;
+        obj.examples=n.children.slice(0,4).map(k=>[k.name,k.base/100]);obj.exampleTitle='I utvalget';
+        obj.note='Viser bare '+L.topics[active.topic].name+' innenfor dette nivået. Teksten forklarer hele '+['utgiftssiden','hovedgruppen','undergruppen','kapitlet','posten'][d]+'.';
+      }
+    }else if(['q','m'].includes(n.kind)){
+      obj={caption:n.tag+' · 2025',title:n.title+' 2025',context:chain.find(c=>c.kind==='art')?.name,copy:n.missing?'DFØ har ingen bokførte beløp for denne perioden.':'Summen av posteringer i perioden. Tidspunktet for bokføring kan avvike fra når en tjeneste ble utført. Negative beløp kan blant annet skyldes korrigeringer.',examples:n.children?.filter(x=>!x.missing).map(x=>[x.title,x.base/100]),exampleTitle:'Bokført per måned',sources:[atlas.dfoSource()]};
+    }else obj=atlas.book(n.kind,n.code,n.title,n.base/100,n.parent.name,n.p.ch+n.p.post);
+    obj.amount=n.missing?null:n.base/100;
+    if(edit&&n.base!==val(n))obj.note='I ditt budsjett er beløpet '+full(val(n))+'. '+(obj.note||'');
+    return obj;
   }
+  const info=n=>atlas.dot(n.name,()=>describe(n));
+  // On wide screens the explanation has a fixed place beside the numbers instead of covering them.
+  const wide=matchMedia('(min-width:1181px)');
+  function explanation(){
+    const box=el('aside','ark forklaring');box.setAttribute('aria-label','Forklaring');box.setAttribute('aria-live','polite');
+    let origin=null;
+    explain=(get,from)=>{
+      origin?.setAttribute('aria-pressed','false');
+      if(from&&from===origin){from=null;get=null}
+      origin=from;origin?.setAttribute('aria-pressed','true');
+      const o=get?get():describe(current);
+      if(!get){delete o.examples;delete o.more}
+      box.replaceChildren(el('span','forklaring-type',o.caption),el('h3','',get?o.title:current.path.length>4?'Hva er dette?':active.side==='ut'?'Hva går pengene til?':'Hvor kommer pengene fra?'));
+      atlas.fill(box,o);
+      if(!get&&!current.missing)box.querySelector('.info-amounts')?.after(el('p','info-each','Det blir '+each(current.base)+' per innbygger.'));
+      if(get)box.append(button('← Tilbake til '+current.title,()=>{const b=origin;explain();b?.focus({preventScroll:true})}));
+      box.scrollTop=0;
+    };
+    explain();return box;
+  }
+  atlas.inline=(get,b)=>{
+    if(!wide.matches||!explain||!b.closest('#flow'))return false;
+    explain(get,b);return true;
+  };
   function dialog(title,intro){
     const box=el('dialog','drawer');box.setAttribute('aria-label',title);
     const close=()=>box.close();
@@ -294,15 +322,15 @@
     observe(()=>{
       const values=n.children.map(k=>val(k)),total=values.reduce((s,x)=>s+Math.abs(x),0);
       let pos=-Math.PI/2;svg.replaceChildren();
-      const sector=(d,fill)=>{const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill',fill);svg.append(path);return path};
-      if(!total)sector(arc(pos,pos+Math.PI*2-.002,140,101),n.children.length?'var(--rule)':'#63a889');
+      const sector=(d,fill)=>{const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.style.fill=fill;svg.append(path);return path};
+      if(!total)sector(arc(pos,pos+Math.PI*2-.002,140,101),n.children.length?'var(--rule)':'var(--s1)');
       values.forEach((v,i)=>{
         if(!v)return;
         const k=n.children[i],step=Math.abs(v)/total*2*Math.PI,gap=Math.min((Math.abs(v)===total ? .0001 : .012),step*.12),next=pos+step,chosen=k===selected;
         const path=sector(arc(pos+gap,next-gap,chosen?147:140,compact?86:100),color(k,i));pos=next;
         if(selected&&!chosen)path.setAttribute('opacity',compact?'.42':'.66');
         if(!compact){
-          const t=document.createElementNS(ns,'title');t.textContent=k.name+' · '+cash(v);path.append(t);
+          const t=document.createElementNS(ns,'title');t.textContent=k.name+' · '+shown(v);path.append(t);
           path.setAttribute('role','button');path.setAttribute('aria-label',t.textContent);path.setAttribute('tabindex','0');
           path.setAttribute('aria-pressed',chosen);path.onclick=()=>move(k.path);
           path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(k.path)}};
@@ -412,20 +440,39 @@
     if(!focus&&edit)line.append(dynamic('small-diff',()=>val(k)!==k.base?signed(val(k)-k.base):''));
     return line;
   }
+  const orders={size:['Størst først',null],code:['Etter nummer',(a,b)=>a.code.localeCompare(b.code,'nb',{numeric:true})],name:['Alfabetisk',(a,b)=>a.name.localeCompare(b.name,'nb')]};
   function listing(n,selected,focus){
     const list=el('div','entries'),wrap=el('div','listing');
-    const top=row('list-head',el('strong','',L.meta[n.next][1]+' ('+n.children.length+')'),el('span','',edit&&focus?'Beløp og endring':'Beløp og andel'));
-    if(focus&&n.children.length>8){
+    const lines=n.children.map((k,i)=>item(n,k,i,selected,focus));
+    const coded=['ch','post','under','art'].includes(n.next);
+    const arrange=()=>{
+      const compare=focus&&(sorting!=='code'||coded)&&orders[sorting][1];
+      const order=n.children.map((k,i)=>[k,lines[i]]);
+      if(compare)order.sort((a,b)=>compare(a[0],b[0]));
+      list.replaceChildren(...order.map(x=>x[1]));
+    };
+    const caption=edit&&focus?'Beløp og endring':perHead&&!edit?'Per innbygger og andel':'Beløp og andel';
+    const top=row('list-head',el('strong','',L.meta[n.next][1]+' ('+n.children.length+')'),el('span','',caption));
+    const timed=['q','m'].includes(n.next);
+    if(focus&&!timed&&n.children.length>4){
+      const tools=el('div','list-tools');
       const filter=el('input','find');filter.type='search';filter.placeholder='Filtrer '+L.meta[n.next][1].toLowerCase()+' …';filter.setAttribute('aria-label',filter.placeholder);
       const blank=el('p','note','Ingen treff på dette nivået.');blank.hidden=true;
       filter.oninput=()=>{
         let hits=0;const q=filter.value.toLowerCase().trim();
-        n.children.forEach((k,i)=>{const ok=(k.name+' '+k.code).toLowerCase().includes(q);list.children[i].hidden=!ok;if(ok)hits++});
-        blank.hidden=!!hits;list.scrollTop=0;
+        n.children.forEach((k,i)=>{const ok=(k.name+' '+k.code).toLowerCase().includes(q);lines[i].hidden=!ok;if(ok)hits++});
+        blank.hidden=!!hits;
       };
-      wrap.append(filter,blank);
+      const choice=el('select','felt');choice.setAttribute('aria-label','Rekkefølge');
+      for(const [key,[label]] of Object.entries(orders)){
+        if(key==='code'&&!coded)continue;
+        const o=el('option','',label);o.value=key;choice.append(o);
+      }
+      choice.value=sorting==='code'&&!coded?'size':sorting;
+      choice.onchange=()=>{sorting=choice.value;arrange()};
+      tools.append(filter,choice);wrap.append(tools,blank);
     }
-    for(const [i,k] of n.children.entries())list.append(item(n,k,i,selected,focus));
+    if(timed||n.children.length<=4){list.append(...lines)}else arrange();
     if(selected)requestAnimationFrame(()=>{
       const pick=list.querySelector('.chosen');
       if(pick&&pick.offsetTop+pick.offsetHeight>list.clientHeight)list.scrollTop=pick.offsetTop-list.clientHeight/2;
@@ -496,11 +543,16 @@
   function toolsBar(){
     const host=id('tools');host.replaceChildren();
     const view=button('',()=>{asTable=!asTable;render()},'chip toggle',asTable?'Vis sirkler':'Vis som tabell');
-    view.append(icon(asTable?'donut':'table'));
-    const switcher=link(edit?'Se regnskap →':'Juster i mitt budsjett →',route({page:edit?'regnskap':'budsjett'}),'chip switch-app');
+    view.append(icon(asTable?'donut':'table'),el('span','',asTable?'Sirkler':'Tabell'));
+    const unit=el('div','knapperad unit');unit.setAttribute('role','group');unit.setAttribute('aria-label','Vis beløp');
+    for(const [label,on] of [['Totalt',false],['Per innbygger',true]]){
+      const b=button(label,()=>{perHead=on;render()},'');b.setAttribute('aria-pressed',perHead===on);unit.append(b);
+    }
+    const switcher=link(edit?'Se regnskap →':'Endre i mitt budsjett →',route({page:edit?'regnskap':'budsjett'}),'chip switch-app');
     switcher.href=menuUrl(edit?'regnskap':'budsjett',switcher.hash);
     switcher.onclick=()=>{scrollOnNavigate=true};
-    id('view-tools').replaceChildren(view,switcher);
+    id('view-tools').replaceChildren(...(edit?[]:[unit]),view,switcher);
+    if(perHead&&!edit)host.append(el('p','note','Beløpene er delt på '+people.toLocaleString('nb-NO')+' innbyggere, folketallet i 3. kvartal 2025 (SSB).'));
     // Preserve bookmarked filtered views and their totals without promoting them on the front page.
     if(active.topic){
       const t=L.topics[active.topic];
@@ -526,7 +578,7 @@
     host.append(f);
   }
   function workspace(){
-    const flow=id('flow');flow.replaceChildren();
+    const flow=id('flow');flow.replaceChildren();explain=null;
     const depth=chain.length-1+Number(reading);
     flow.className=depth>1?'many':depth?'pair':'root'+(asTable?' only':'');
     flow.style.setProperty('--corner',Math.max(18,24-1.2*depth)+'%');
@@ -534,12 +586,13 @@
     flow.style.setProperty('--size',Math.max(76,194-19*depth)+'px');
     if(depth>1)flow.append(panel(chain[depth-2],'corner',chain[depth-1]));
     if(reading){
-      flow.append(panel(current,'previous'),sourcePanel());supporting(current);return;
+      flow.append(panel(current,'previous'),sourcePanel(),explanation());supporting(current);return;
     }
     if(depth)flow.append(panel(current.parent,'previous',current));
     else if(!asTable)flow.append(panel(current,'summary'));
     const focus=panel(current,'focus');flow.append(focus);
     if(!depth&&!asTable)focus.classList.add('no-repeat');
+    flow.append(explanation());
     supporting(current);
   }
   function render(){
