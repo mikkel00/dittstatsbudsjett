@@ -587,7 +587,7 @@
     reading=st.vis==='avtaler'&&related.length>0;
     if(edit)lastBudget=route();else lastReg=route();
     budgetNav.href=menuUrl('budsjett',lastBudget);firstNav.href=menuUrl('regnskap',lastReg);
-    id('heading').innerHTML=edit?'Mitt statsbudsjett':'Statsregnskapet <span>2025</span>';
+    id('heading').innerHTML=edit?'Lag ditt eget statsbudsjett':'Statsregnskapet <span>2025</span>';
     const topicTitle=!edit&&!st.topic&&st.scope==='ordinary'&&st.path.length===1&&st.path[0]===entryGroup;
     if(topicTitle)id('heading').textContent=st.path[0]+' i 2025';
     document.title=initialSection&&(!entryGroup||topicTitle)

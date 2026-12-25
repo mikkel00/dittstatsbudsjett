@@ -40,17 +40,31 @@ totals={s:sum(amt(g) for g in groups[s].values()) for s in sides}
 extra={
  'sykehus': ('https://www.regjeringen.no/no/tema/helse-og-omsorg/sykehus/innsikt/statleg-finansiering-av-dei-regionale-helseforetaka/id227797/','Slik finansieres helseforetakene'),
  'merverdiavgift':('https://www.skatteetaten.no/bedrift-og-organisasjon/avgifter/mva/mva-melding/','Skatteetaten om mva-meldingen')}
-labels={'sykehus':'Sykehus','merverdiavgift':'Moms og merverdiavgift'}
-kicker={'forsvar':'Slik fordeles forsvarsutgiftene','sykehus':'Hvordan finansieres sykehusene?','samferdsel':'Veivedlikehold eller investeringer?','bistand':'Hvor mye gikk til Ukraina og naboland?','alderspensjon':'Hva består alderspensjonen av?','justis':'Hvor mye gikk til politiet?','merverdiavgift':'Hva ble bokført i moms?'}
-more={'forsvar':'Er militær støtte til Ukraina inkludert?','sykehus':'Kan jeg se hva hvert sykehus fikk?','samferdsel':'Hvor finner jeg Nye Veier?','bistand':'Ble hele beløpet sendt til utlandet?','alderspensjon':'Hva får en enkelt pensjonist?','justis':'Er PST med i politiets utgifter?','merverdiavgift':'Hvorfor er noen måneder negative?'}
-titles={'forsvar':'Forsvarsutgifter 2025 – utstyr, drift og Ukraina','sykehus':'Sykehus og spesialisthelsetjenester i 2025','samferdsel':'Samferdsel 2025 – statens utgifter til vei og bane','bistand':'Norsk bistand i 2025 – postene i statsregnskapet','alderspensjon':'Alderspensjon i 2025 – folketrygdens utgifter','justis':'Politi og justis i 2025 – statens utgifter','merverdiavgift':'Moms i 2025 – inntekter fra merverdiavgift'}
+labels={'sykehus':'Sykehus','merverdiavgift':'Moms og merverdiavgift',
+'rammetilskudd':'Rammetilskudd',
+'barnetrygd':'Barnetrygd og familie'}
+kicker={'forsvar':'Slik fordeles forsvarsutgiftene','sykehus':'Hvordan finansieres sykehusene?','samferdsel':'Veivedlikehold eller investeringer?','bistand':'Hvor mye gikk til Ukraina og naboland?','alderspensjon':'Hva består alderspensjonen av?','justis':'Hvor mye gikk til politiet?','merverdiavgift':'Hva ble bokført i moms?',
+'sykepenger-uforetrygd':'Hva kostet uføretrygd, sykepenger og AAP?',
+'rammetilskudd':'Hvor mye gikk til kommunene?',
+'barnetrygd':'Hvor mye kostet barnetrygden?'}
+more={'forsvar':'Er militær støtte til Ukraina inkludert?','sykehus':'Kan jeg se hva hvert sykehus fikk?','samferdsel':'Hvor finner jeg Nye Veier?','bistand':'Ble hele beløpet sendt til utlandet?','alderspensjon':'Hva får en enkelt pensjonist?','justis':'Er PST med i politiets utgifter?','merverdiavgift':'Hvorfor er noen måneder negative?',
+'sykepenger-uforetrygd':'Er all sykelønn med i tallet?',
+'rammetilskudd':'Er dette alt kommunene får inn?',
+'barnetrygd':'Er foreldrepenger med?'}
+titles={'forsvar':'Forsvarsutgifter 2025 – utstyr, drift og Ukraina','sykehus':'Sykehus og spesialisthelsetjenester i 2025','samferdsel':'Samferdsel 2025 – statens utgifter til vei og bane','bistand':'Norsk bistand i 2025 – postene i statsregnskapet','alderspensjon':'Alderspensjon i 2025 – folketrygdens utgifter','justis':'Politi og justis i 2025 – statens utgifter','merverdiavgift':'Moms i 2025 – inntekter fra merverdiavgift',
+'sykepenger-uforetrygd':'Sykepenger og uføretrygd – hva kostet det i 2025?',
+'rammetilskudd':'Rammetilskudd til kommuner og fylker i 2025',
+'barnetrygd':'Barnetrygd og barnevern i 2025 – statens utgifter'}
 facts={'forsvar':'Staten brukte {} på militært forsvar i 2025. Se fordelingen mellom drift, utstyrskjøp og militær støtte til Ukraina.',
 'sykehus':'Staten brukte {} på spesialisthelsetjenester i 2025. Se hva helseregionene fikk og hvordan finansieringen var fordelt.',
 'samferdsel':'Innenlands transport kostet staten {} i 2025. Sammenlign riksveier, jernbane, investeringer og vedlikehold.',
 'bistand':'Staten bokførte {} under internasjonal bistand i 2025. Se hvor mye som gikk til Ukraina, humanitær hjelp og tiltak i Norge.',
 'alderspensjon':'Folketrygden betalte ut {} i alderspensjon i 2025. Se fordelingen på grunnpensjon, tilleggspensjon og andre ytelser.',
 'justis':'Justissektoren sto for {} i 2025. Se hvor mye som gikk til blant annet politiet, domstolene og kriminalomsorgen.',
-'merverdiavgift':'Staten fikk inn {} i merverdiavgift i 2025. Sammenlign momsinntektene med budsjettet og se måned for måned.'}
+'merverdiavgift':'Staten fikk inn {} i merverdiavgift i 2025. Sammenlign momsinntektene med budsjettet og se måned for måned.',
+'sykepenger-uforetrygd':'Folketrygden brukte {} på sykepenger, AAP og uføretrygd i 2025. Se hva hver ytelse kostet og utviklingen måned for måned.',
+'rammetilskudd':'Staten brukte {} på kommunesektoren i 2025. Se rammetilskuddet til kommuner og fylkeskommuner og hva pengene består av.',
+'barnetrygd':'Staten brukte {} på barn og familie i 2025. Se hvor mye som gikk til barnetrygd, barnevern, kontantstøtte og familievern.'}
 def page(slug,title,desc,heading,body):
     url=f'{base}/{slug}.html'
     data={'@context':'https://schema.org','@type':'WebPage','url':url,'name':heading,'description':desc,'inLanguage':'nb-NO',
@@ -83,7 +97,7 @@ def page(slug,title,desc,heading,body):
 <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>
 <script src="/theme.js"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/tema.css">
-<script defer src="/samtykke.js?v=tema1"></script>{scripts}
+<script defer src="/samtykke.js?v=tema2"></script>{scripts}
 </head>
 <body class="topic-shell">
 {head}<main id="main-content" class="shell topic-main">
