@@ -11,7 +11,7 @@ main:focus{outline:none}
 .f-under{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:end;justify-content:space-between}
 .f-under p{margin:0;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.35;font-weight:600;letter-spacing:-.01em}
 #f-live{display:block}#f-live[hidden]{display:none}
-#f-live b{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+#f-live b{font-weight:850;white-space:nowrap}
 .f-hero .f-cta{background:#10201b;color:#fff;border-color:#10201b}.f-hero .f-cta:hover{background:#fff!important;color:#10201b!important}
 [data-theme=dark] .f-hero .f-cta{background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
 .f-body{padding:clamp(30px,4vw,60px) 0 40px;display:grid;gap:clamp(40px,5vw,76px)}
@@ -24,7 +24,7 @@ main:focus{outline:none}
 .f-picks button{display:flex;width:100%;align-items:center;gap:14px;min-height:52px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:1.1rem;font-weight:650}
 .f-picks button:hover{background:var(--tint)}.f-picks button[aria-pressed=true]{background:var(--mark);color:var(--on-mark)}
 .f-picks i{width:18px;height:18px;flex:none}.f-picks button[aria-pressed=true] i{outline:2px solid var(--on-mark)}
-.f-picks span{flex:1}.f-picks strong{font-size:1.3rem;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-picks span{flex:1}.f-picks strong{font-size:1.3rem;font-weight:850;white-space:nowrap}
 .f-note{margin:16px 10px 0;font-size:1.1rem;line-height:1.5;min-height:4.5em;text-wrap:pretty}
 .f-note a,.r-about a{color:inherit;font-weight:700;text-underline-offset:3px}
 .f-ways{border-top:4px solid var(--rule)}
@@ -50,7 +50,7 @@ main:focus{outline:none}
 .r-paper ul{list-style:none;margin:8px 0;padding:0}
 .r-paper li,.r-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .r-paper li{font-size:1.1rem}.r-paper li a{padding:6px 0;font-weight:530;text-decoration:underline;text-decoration-color:#10201b40;text-underline-offset:4px}.r-paper li a:hover{background:#c6f24e}
-.r-paper b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-paper b{font-weight:800;white-space:nowrap}
 .r-total{margin:0;padding-top:14px;border-top:2px dashed;font-size:clamp(1.45rem,2.2vw,1.9rem);font-weight:900;letter-spacing:-.025em}.r-total b{font-weight:900}
 .r-share{margin-top:18px}.r-share button{width:100%}.r-share p{margin:9px 0 0;text-align:center;font-size:.95rem}
 .r-page .r-share button{background:#10201b;color:#fff;border-color:#10201b}.r-page .r-share button:hover:not(:disabled){background:#fff;color:#10201b}

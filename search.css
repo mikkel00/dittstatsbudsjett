@@ -19,7 +19,7 @@
 .accounts-search .acs-hit-copy {display:flex;flex-direction:column;gap:4px;min-width:0}
 .accounts-search .acs-name {font-size:1rem;font-weight:650;color:#193a31;overflow-wrap:anywhere}
 .accounts-search .acs-meta {font-size:.815rem;color:#516c60;overflow-wrap:anywhere}
-.accounts-search .acs-amount {font-size:.875rem;font-weight:550;white-space:nowrap;color:#294b3f;font-variant-numeric:tabular-nums;flex:none}
+.accounts-search .acs-amount {font-size:.875rem;font-weight:550;white-space:nowrap;color:#294b3f;flex:none}
 .accounts-search .acs-more {margin:8px 12px;background:#fff;border:1px solid #adbfaf;border-radius:0;color:#125345;font:inherit;font-weight:600;font-size:.9rem;padding:9px 14px;cursor:pointer}
 .accounts-search .acs-empty {padding:2px 12px 18px;color:#516c60;margin:0;line-height:1.5}
 .accounts-search [hidden] {display:none!important}

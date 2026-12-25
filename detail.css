@@ -1,4 +1,4 @@
-.dfo-detail{font-family:inherit;color:inherit;margin-top:1.4rem;min-width:0;font-variant-numeric:tabular-nums}
+.dfo-detail{font-family:inherit;color:inherit;margin-top:1.4rem;min-width:0}
 .dfo-detail *{box-sizing:border-box}
 .dfo-detail button,.dfo-detail input{font-family:inherit}
 .dfo-detail .dfo-title{font-size:1.2rem;line-height:1.25;font-weight:650;letter-spacing:-.018em;margin:0 0 .65rem}
@@ -20,7 +20,7 @@
 .dfo-detail .dfo-labels,.dfo-detail .dfo-name,.dfo-detail .dfo-meta{display:block}
 .dfo-detail .dfo-name{font-weight:550;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
 .dfo-detail .dfo-meta{font-weight:400;font-size:.75rem;line-height:1.4;margin-top:.1rem}
-.dfo-detail .dfo-money{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-size:.83rem}
+.dfo-detail .dfo-money{white-space:nowrap;text-align:right;font-size:.83rem}
 .dfo-detail .dfo-arrow{color:#547769;font-size:1.1rem}
 .dfo-detail .dfo-months .dfo-month-row{display:grid;grid-template-columns:5rem minmax(1rem,1fr) auto;align-items:center;gap:.65rem;padding:.46rem .2rem}
 .dfo-detail .dfo-month{font-size:.82rem}

@@ -62,7 +62,7 @@
 .trail-node {padding:5px 10px;border:0;border-radius:0;background:transparent;min-width:0;display:block;text-align:left;line-height:1.28;flex:0 1 auto;font-size:.9rem;font-weight:600;color:var(--muted)}
 .trail-node:first-child {flex-shrink:0}
 .trail-node span,.trail-node small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trail-node small {font-size:.775rem;font-variant-numeric:tabular-nums;font-weight:480;color:var(--muted);margin-top:1px}
+.trail-node small {font-size:.775rem;font-weight:480;color:var(--muted);margin-top:1px}
 .trail-node[aria-current] {background:var(--highlight);color:var(--tone);font-weight:700}
 button.trail-node:hover {color:var(--tone);background:var(--tint)}
 button.trail-node:hover span {text-decoration:underline;text-underline-offset:3px}

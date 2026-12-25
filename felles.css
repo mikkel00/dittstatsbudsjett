@@ -1,6 +1,7 @@
 /* Felles tema for hele Statsatlas. Lastes sist på alle sider.
    Idé: et regnskapsark og en merkepenn. Svart skrift på hvitt, tydelige streker, rette hjørner,
    og én limegrønn farge som bare betyr «valgt» eller «trykk her». Fargene i diagrammene er de norske sedlene.
+   Ikke bruk tabular-nums: skrifttypen gir da for stor luft rundt komma.
    Nye sider: bruk variablene under og klassene .knapp, .knapp.fylt, .knapperad, .felt og .ark. */
 @font-face{font-family:"Schibsted Grotesk";src:url("/schibsted-grotesk-ext.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
 @font-face{font-family:"Schibsted Grotesk";src:url("/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
@@ -57,7 +58,7 @@ body{background:var(--bg);color:var(--ink)}
 [data-theme=dark] .brand img{outline:2px solid var(--rule)}
 .main-nav a,[data-theme=dark] .main-nav a{color:var(--ink);font-size:.97rem;font-weight:600;border:0;padding:0 7px;margin:0 -7px}
 .main-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.main-nav a.active,[data-theme=dark] .main-nav a.active{background:var(--mark);color:var(--on-mark);border:0;font-weight:750}
+.topbar .main-nav a.active,:root[data-theme=dark] .topbar .main-nav a.active{background:var(--mark);color:var(--on-mark);border:0;font-weight:750}
 .global-search,#theme{height:42px;font-size:.92rem}
 .global-search kbd{border:1px solid var(--line);background:none!important;color:inherit;margin-left:10px;padding:0 5px}
 .global-search:hover kbd{border-color:currentColor}
