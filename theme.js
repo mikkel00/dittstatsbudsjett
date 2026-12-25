@@ -9,7 +9,7 @@
       b.setAttribute("aria-pressed", String(dark));
       b.title = dark ? "Bytt til lyst tema" : "Bytt til mørkt tema";
       b.querySelector("span").textContent = dark ? "Lyst" : "Mørkt";
-      document.querySelector('[name="theme-color"]').content = dark?"#101c19":"#103d34";
+      document.querySelector('[name="theme-color"]').content = dark?"#0d1613":"#ffffff";
     }
     b.onclick = () => {
       root.dataset.theme = root.dataset.theme==="dark"?"light":"dark";

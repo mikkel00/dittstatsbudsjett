@@ -80,7 +80,7 @@ def page(slug,title,desc,heading,body):
 <html lang="nb">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#103d34">
+<meta name="theme-color" content="#ffffff">
 <title>{full}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
@@ -95,9 +95,9 @@ def page(slug,title,desc,heading,body):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>
-<script src="/theme.js"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/tema.css">
-<script defer src="/samtykke.js?v=tema3"></script>{scripts}
+<script src="/theme.js?v=2"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=2"><link rel="stylesheet" href="/atlas.css?v=2"><link rel="stylesheet" href="/tema.css?v=2"><link rel="stylesheet" href="/felles.css?v=1">
+<script defer src="/samtykke.js?v=tema4"></script>{scripts}
 </head>
 <body class="topic-shell">
 {head}<main id="main-content" class="shell topic-main">

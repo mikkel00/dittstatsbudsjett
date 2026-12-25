@@ -32,25 +32,25 @@
 .crumb a{text-decoration:none}
 .crumb a:hover{text-decoration:underline}
 .crumb span:not(:last-child){opacity:.6}
-.topic-main h1{font-size:clamp(2rem,4.15vw,3.75rem);line-height:1.06;letter-spacing:-.047em;max-width:24ch;text-wrap:balance}
-.topic-main h2{font-size:clamp(1.28rem,2vw,1.6rem);line-height:1.16;letter-spacing:-.035em;margin-bottom:15px}
+.topic-main h1{font-size:clamp(2rem,4.15vw,3.75rem);line-height:1.06;letter-spacing:-.018em;max-width:24ch;text-wrap:balance}
+.topic-main h2{font-size:clamp(1.28rem,2vw,1.6rem);line-height:1.16;letter-spacing:-.018em;margin-bottom:15px}
 .topic-lead{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(22px,5vw,78px);align-items:center}
 .topic-lead p{max-width:65ch}
-.topic-lead .amount{margin:19px 0 3px;font-size:clamp(2.4rem,4vw,3.45rem);font-weight:680;line-height:1.13;color:var(--tone);letter-spacing:-.046em}
-.amount span{font-size:.49em;font-weight:540;letter-spacing:-.04em}
+.topic-lead .amount{margin:19px 0 3px;font-size:clamp(2.4rem,4vw,3.45rem);font-weight:680;line-height:1.13;color:var(--tone);letter-spacing:-.018em}
+.amount span{font-size:.49em;font-weight:540;letter-spacing:-.018em}
 .topic-lead .portion{font-size:1rem;color:var(--muted)}
 .topic-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
-.topic-actions a,.compare a.go{border-radius:9px;min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:620;text-decoration:none;padding:11px 16px;background:var(--card);border:1px solid var(--rule);color:var(--tone)}
+.topic-actions a,.compare a.go{border-radius:0;min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:620;text-decoration:none;padding:11px 16px;background:var(--card);border:1px solid var(--rule);color:var(--tone)}
 .topic-actions a:first-child{background:var(--tone);color:var(--bg);border-color:var(--tone)}
 .topic-actions a:hover{filter:brightness(.93)}
-.topic-main .month-chart{padding:clamp(16px,2vw,27px);background:#133f34;color:#f2faf2;border-radius:17px;min-width:0;align-self:center}
-.month-chart figcaption{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}
+.topic-main .month-chart{padding:clamp(16px,2vw,27px);background:#133f34;color:#f2faf2;border-radius:0;min-width:0;align-self:center}
+.month-chart figcaption{font-size:1.1rem;font-weight:600;letter-spacing:-.018em}
 .month-chart small{display:block;font-size:.86rem;color:#c7dbce;line-height:1.45;margin-top:4px}
 .month-plot{display:grid;grid-template-columns:repeat(12,1fr);height:177px;gap:clamp(4px,.62vw,9px);margin:30px 0 32px;position:relative;font-variant-numeric:tabular-nums}
 .month-plot:before,.month-plot:after{content:"";position:absolute;left:0;right:0;height:1px;background:#ffffff20;bottom:50%}
 .month-plot:after{bottom:var(--zero);background:#ffffff80}
 .month-plot .column{position:relative;min-width:0;z-index:1}
-.column b{position:absolute;inset-inline:6%;min-height:1px;background:#87c6a1;border-radius:4px 4px 0 0}
+.column b{position:absolute;inset-inline:6%;min-height:1px;background:#87c6a1;border-radius:0}
 .column.neg b{background:#f8b890;border-radius:0 0 4px 4px}
 .column.peak b{background:#e3f29d}
 .column span,.column em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(10px,1.05vw,12px);font-weight:520;font-style:normal}
@@ -73,9 +73,9 @@
 .topic-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line);padding:13px 0;align-items:center}
 .topic-row strong{font-size:1rem;font-weight:590;letter-spacing:-.014em}
 .topic-row small{font-size:.83rem;color:var(--muted)}
-.topic-row .sum{font-size:1rem;font-weight:630;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
-.topic-row .track{height:5px;background:var(--line);border-radius:4px;margin:4px 0;grid-column:1/-1;overflow:hidden}
-.track i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.topic-row .sum{font-size:1rem;font-weight:630;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.018em}
+.topic-row .track{height:5px;background:var(--line);border-radius:0;margin:4px 0;grid-column:1/-1;overflow:hidden}
+.track i{display:block;height:100%;border-radius:0;background:var(--accent)}
 .topic-row:hover strong{text-decoration:underline;text-underline-offset:3px;color:var(--tone)}
 .topic-row:hover .track i{background:#bc853b}
 .topic-section .more{display:inline-block;margin-top:16px;font-weight:590;font-size:.93rem}
@@ -87,10 +87,10 @@
 .index h1{max-width:19ch}
 .index p{margin-top:17px;color:var(--muted)}
 .index-links{display:flex;gap:8px;flex-wrap:wrap;align-content:center;justify-content:flex-start}
-.index-links a{border-radius:8px;border:1px solid var(--rule);background:var(--card);padding:10px 15px;font-size:15px;text-decoration:none;color:var(--tone);font-weight:590}
+.index-links a{border-radius:0;border:1px solid var(--rule);background:var(--card);padding:10px 15px;font-size:15px;text-decoration:none;color:var(--tone);font-weight:590}
 .index-links a:hover{background:var(--highlight)}
 .topic-filter{display:flex;align-items:center;max-width:100%;gap:12px;flex-wrap:wrap;padding:15px 0;margin-top:15px;border-top:1px solid var(--line)}
-.topic-filter input{font:inherit;min-width:0;max-width:100%;width:min(460px,100%);border:1px solid var(--rule);border-radius:9px;padding:11px 15px;background:var(--card);color:var(--ink)}
+.topic-filter input{font:inherit;min-width:0;max-width:100%;width:min(460px,100%);border:1px solid var(--rule);border-radius:0;padding:11px 15px;background:var(--card);color:var(--ink)}
 .topic-filter input::placeholder{color:var(--muted);opacity:1}
 .topic-filter span{font-size:.93rem;color:var(--muted)}
 .topic-filter[hidden],.topic-row[hidden]{display:none}
@@ -131,7 +131,7 @@
  .column span{font-size:9px}
 }
 @media(max-width:365px){
- .column span{font-size:8px;font-weight:500;letter-spacing:-.03em}
+ .column span{font-size:8px;font-weight:500;letter-spacing:-.018em}
  .topic-row .sum{font-size:.85rem}
 }
 .jump{display:none}@media(max-width:790px){.topic-links.jump{display:flex;padding:4px 0 16px}.directory section{scroll-margin-top:22px}}
