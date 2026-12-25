@@ -36,7 +36,7 @@ def shell(path,title,desc,schema,scripts,body,early=''):
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 <script src="/theme.js?v=2"></script><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=2"><link rel="stylesheet" href="/atlas.css?v=2"><link rel="stylesheet" href="/tema.css?v=2"><link rel="stylesheet" href="/forside.css?v=2"><link rel="stylesheet" href="/felles.css?v=2">
-<script defer src="/samtykke.js?v=tema5"></script>{scripts}
+<script defer src="/samtykke.js?v=tema6"></script>{scripts}
 </head>
 <body class="topic-shell">
 {nav}{body}
@@ -139,5 +139,8 @@ receipt=f'''<main id="main-content" class="r-page" tabindex="-1"><div class="she
 (root/'kvittering.html').write_text(shell('/kvittering.html',title,desc,
  {'@context':'https://schema.org','@type':'WebPage','url':base+'/kvittering.html','name':'Hvor går skatten din?','description':desc,'inLanguage':'nb-NO','isPartOf':{'@type':'WebSite','url':base+'/','name':'Statsatlas'},'citation':db['sources']['report']},
  '<script defer src="/kvittering.js"></script>',receipt))
+if __name__=='__main__':
+    import generate_historikk
+    generate_historikk.build()
 import meny
 meny.run()

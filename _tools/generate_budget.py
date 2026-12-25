@@ -62,6 +62,8 @@ if __name__=='__main__':
     out=root/'statsbudsjettet-2026.html'
     out.touch() # Forsiden og menyen lenker hit bare når filen finnes.
     import generate_front as front
+    import generate_historikk
     from budget_page import page
+    generate_historikk.build()
     out.write_text(page(rows,front))
     front.meny.run()

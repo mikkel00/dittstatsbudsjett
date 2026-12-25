@@ -22,6 +22,7 @@
     ['statsregnskapet-2025', ['/regnskap.html', 'Statsregnskapet 2025']],
     ['statsbudsjettet-2026', ['/statsbudsjettet-2026.html', 'Statsbudsjettet 2026']],
     ['kvittering', ['/kvittering.html', 'Skattekvittering']],
+    ['historikk', ['/historikk.html', 'Statsbudsjettet over tid']],
     ['budsjett', ['/lag-ditt-eget-statsbudsjett.html', 'Mitt statsbudsjett']],
     ['lag-ditt-eget-statsbudsjett', ['/lag-ditt-eget-statsbudsjett.html', 'Mitt statsbudsjett']],
     ['kommune', ['/kommune.html', 'Kommuneoppslag']],
@@ -44,7 +45,7 @@
   function page() {
     const hash = location.hash.slice(1).split('?')[0];
     const path = location.pathname.replace(/index\.html$/, '').split('/')[1].replace(/\.html$/, '');
-    let section = hash || path;
+    let section = path === 'historikk' ? path : hash || path;
     if (hash === 'regnskap' && ['folketrygden','oljeinntekter'].includes(path)) {
       const params = new URLSearchParams(location.hash.split('?')[1]);
       const group = params.get('n') ?? (params.get('side')==='ut' ? 'Folketrygden' : 'Olje og gass');
