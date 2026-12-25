@@ -118,3 +118,7 @@ footer,[data-theme=dark] footer{background:var(--card);border-top:2px solid var(
   .topbar .main-nav a{flex:none;margin:0;padding:0 7px;font-size:.97rem}.topbar .main-nav a:first-child{margin-left:-7px}
   .topbar .main-nav a.active:first-child{margin-left:0}
 }
+/* Mørkt tema: samme streker og skrift som i lyst. */
+:root[data-theme=dark] :is(.global-search,#theme,.side-tabs,.scope,.panel,.ark,.knapperad){border-color:var(--rule)}
+:root[data-theme=dark] :is(.global-search,.side-tabs button:not([aria-pressed=true]),.topbar .main-nav a:not(.active),.kpi:not(.is-active) .kpi-label,.scope select){color:var(--ink)}
+.method-page{background:none;border:0;box-shadow:none}.method-page :is(th,td,tr,strong){border-color:var(--line)}

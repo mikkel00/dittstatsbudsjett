@@ -69,7 +69,7 @@
   function dot(title,get){
     const b=el("button","info-dot");b.type="button";b.setAttribute("aria-label","Forklaring av "+title);b.setAttribute("aria-haspopup","dialog");b.title="Hva er "+title+"?";
     b.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.8" stroke="currentColor" stroke-width="1.45"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.1" r="1.13" fill="currentColor"/></svg>';
-    b.onclick=e=>{e.stopPropagation();e.preventDefault();dialog(get(),b)};
+    b.onclick=e=>{e.stopPropagation();e.preventDefault();if(!window.atlas.inline?.(get,b))dialog(get(),b)};
     return b;
   }
   function dialog(o,button){
@@ -78,7 +78,15 @@
     const head=el('div','info-head'),x=el('button','info-close','×');x.type='button';x.setAttribute('aria-label','Lukk forklaring');
     const h=el('h2','',o.title);h.id='info-title';
     x.onclick=()=>box.close();
-    head.append(el('span','',o.caption),x);box.append(head,h);
+    head.append(el('span','',o.caption),x);box.append(head,h);fill(box,o);
+    box.addEventListener('click',e=>{if(e.target!==box)return;const pos=box.getBoundingClientRect();if(e.clientX<pos.left||e.clientX>pos.right||e.clientY<pos.top||e.clientY>pos.bottom)box.close()});
+    const close=()=>box.close();
+    window.addEventListener('hashchange',close);
+    box.onclose=()=>{window.removeEventListener('hashchange',close);box.remove();if(button.isConnected)button.focus({preventScroll:true})};
+    document.body.append(box);box.showModal();
+  }
+  // Everything below the title. Also used by the permanent explanation beside the accounts.
+  function fill(box,o){
     if(o.context)box.append(el('p','info-context',o.context));
     box.append(el('p','info-copy',o.copy));
     if(o.amount!=null){
@@ -103,19 +111,14 @@
       links.add(item[1]);const a=el('a','',item[0]);a.href=item[1];a.target='_blank';a.rel='noopener noreferrer';foot.append(a);
     }
     (o.sources||[]).forEach(source);box.append(foot);
-    if(o.more)o.more().then(result=>{if(result&&box.open){examples(...result);if(result[1]?.length)source(result[2])}}).catch(()=>{});
-    box.addEventListener('click',e=>{if(e.target!==box)return;const pos=box.getBoundingClientRect();if(e.clientX<pos.left||e.clientX>pos.right||e.clientY<pos.top||e.clientY>pos.bottom)box.close()});
-    const close=()=>box.close();
-    window.addEventListener('hashchange',close);
-    box.onclose=()=>{window.removeEventListener('hashchange',close);box.remove();if(button.isConnected)button.focus({preventScroll:true})};
-    document.body.append(box);box.showModal();
+    if(o.more)o.more().then(result=>{if(result&&box.isConnected&&part.isConnected){examples(...result);if(result[1]?.length)source(result[2])}}).catch(()=>{});
   }
   function geo(series,place,amount) {
     const nav=series.org==='nav',id=series.ch.padStart(4,'0'),entry=series.post?gloss.posts[id+series.post]:gloss.chapters[id];
     const txt=series.id==='nav634'?'Støtte til personer som deltar i arbeidsmarkedstiltak, blant annet til livsopphold eller ekstrautgifter.':entry?.[0]||series.note||'Utbetalinger i den valgte ordningen i 2025.';
     return dot(series.title+' i '+place,()=>({title:series.title,context:place,amount,amountLabel:'Utbetalt i 2025',caption:nav?'Nav · Bosted':'Rammetilskudd',copy:txt,note:(amount==null?'Det er ikke oppgitt et beløp her. ':'')+(nav?'Nav fordeler utbetalinger etter mottakernes bosted. Statistikken kan avvike fra beløpet i statsregnskapet.':'Dette er utbetalinger gjennom inntektssystemet. Avregninger og tidspunkt kan gi avvik fra statsregnskapet.'),sources:[[nav?'Nav · Utbetalinger':'Kommunal- og distriktsdepartementet',series.url],src(entry?.[1])]}));
   }
-  window.atlas={init(d,g){data=d;gloss=g},dot,account,book,geo,short,detail,lookup,
+  window.atlas={init(d,g){data=d;gloss=g},dot,fill,account,book,geo,short,detail,lookup,
     rowDot(r,d,rows){return dot(d?r[names[d-1]]:r.side==='inn'?'Inntekter':'Utgifter',()=>account(r,d,rows))},
     dfoSource(){return ['DFØ · Statsregnskapet',data.sources.dfo]},
     report(){return ['Statsrekneskapen 2025',data.sources.report]}
