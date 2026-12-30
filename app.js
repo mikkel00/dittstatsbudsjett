@@ -47,6 +47,7 @@
   const signed=c=>(c>0?'+':'')+cash(c);
   const palette=[1,2,3,4,5,7,8,9,10,6];
   const color=(n,i)=>`var(--s${inks[n.title]||palette[i%palette.length]})`;
+  let ready=false,awaiting=false,detailed;
   let L,db,detail,sources,active,edit=false,chain,current,related,reading,lastReg,lastBudget,asTable=false;
   let perHead=false,sorting='size',explain=null;
   // Statistisk sentralbyrå, folketallet ved utgangen av 3. kvartal 2025.
@@ -190,7 +191,7 @@
     for(const [label,x] of s.items)card.append(row('fact',el('span','',label),el('b','',x)));
     const a=link(s.source+' ↗',s.url);a.target='_blank';a.rel='noopener noreferrer';
     card.append(el('p','note',s.scope),a);
-    if(withLink){
+    const addLink=()=>{
       const r=L.all.find(r=>matches(s,r));
       if(r){
         const p=r.p,path=[p.group,p.sub,p.ch];if(s.posts?.length===1)path.push(p.post);
@@ -200,7 +201,9 @@
         l.onclick=()=>{scrollOnNavigate=true;card.closest('dialog')?.close();if(dest===location.hash)render()};
         card.append(l);
       }
-    }
+    };
+    // Some sources are tied to accounts or agencies, which only the detailed ledger knows.
+    if(withLink){if(ready)addLink();else detailed.then(addLink,()=>{})}
     return card;
   }
   function library(list=sources){
@@ -611,7 +614,18 @@
     flow.append(explanation());
     supporting(current);
   }
+  // The top levels only need yearly totals. Everything below, filters and the simulator need the monthly ledger.
+  const needsDetail=s=>s.page==='budsjett'||s.page==='regnskap'&&(!!s.topic||s.path.length>1);
+  function failed(err){
+    console.error(err);const m=id('app-status');m.textContent='Regnskapet kunne ikke vises. ';m.append(button('Prøv på nytt',()=>location.reload()));m.hidden=false;
+  }
   function render(){
+    if(!ready&&needsDetail(read())){
+      const m=id('app-status');m.textContent='Henter detaljene …';m.hidden=false;
+      if(!awaiting){awaiting=true;detailed.then(()=>{awaiting=false;if(needsDetail(read()))render()}).catch(failed)}
+      return;
+    }
+    id('app-status').hidden=true;
     L.cancelPreview();
     const prior=active,st=read(),away=['kilder','kommune'].includes(st.page);
     active=st;edit=st.page==='budsjett';watchers=[];
@@ -688,11 +702,16 @@
     if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();goSearch()}
     else if(e.key==='ArrowLeft'&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!id('accounts-page').hidden&&current?.parent){e.preventDefault();up()}
   });
-  Promise.all(['accounts.json','explanations.json','sources.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()})).concat([atlas.detail()])).then(([data,gloss,extra,raw])=>{
-    db=data;detail=raw;sources=extra;atlas.init(data,gloss);
-    L=createLedger(db,raw,{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)});
-    window.addEventListener('hashchange',render);render();id('app-status').hidden=true;
-  }).catch(err=>{
-    console.error(err);const m=id('app-status');m.textContent='Regnskapet kunne ikke vises. ';m.append(button('Prøv på nytt',()=>location.reload()));m.hidden=false;
-  });
+  const monthly=atlas.detail();monthly.catch(()=>{});
+  Promise.all(['accounts.json','explanations.json','sources.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()}))).then(([data,gloss,extra])=>{
+    db=data;sources=extra;atlas.init(data,gloss);
+    // Show the yearly totals at once. The monthly file is much larger and takes over when it arrives.
+    const yearly=Object.fromEntries(db.posts.map(p=>[p.ch+p.post,[['','','','',Math.round((p.amount||0)*100),...Array(11).fill(null)]]]));
+    L=createLedger(db,{posts:yearly},{getItem:()=>null,setItem(){}});
+    detailed=monthly.then(raw=>{
+      detail=raw;L=createLedger(db,raw,{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)});ready=true;
+    });
+    detailed.catch(()=>{});
+    window.addEventListener('hashchange',render);render();
+  }).catch(failed);
 })();
