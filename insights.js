@@ -24,7 +24,7 @@
   let data,gloss,details;
   function detail(){
     if(window.DFO_DETAIL)return Promise.resolve(window.DFO_DETAIL);
-    if(!details)details=fetch('detail.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>window.DFO_DETAIL=d).catch(e=>{details=null;throw e});
+    if(!details)details=fetch('detail.json',{priority:'low'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>window.DFO_DETAIL=d).catch(e=>{details=null;throw e});
     return details;
   }
   function match(row,depth){
